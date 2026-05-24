@@ -1,0 +1,65 @@
+plugins {
+    id "net.minecraftforge.gradle" version "[6.0,6.2)"
+    id "org.parchmentmc.librarian.forgegradle" version "1+"
+    id 'org.spongepowered.mixin' version "0.7.+"
+}
+
+base {
+    archivesName = "${mod_version} -&- ${minecraft_version}"
+}
+
+minecraft {
+    mappings channel: "parchment", version: parchment_version
+
+    runs {
+        configureEach {
+            property "forge.logging.console.level", "debug"
+            property "fml.earlyprogresswindow", "false"
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            taskName "MainDev"
+
+            workingDirectory file("run/main_client")
+
+            args "--username", "MainDev"
+        }
+
+        create("OffDev") {
+            taskName "OffDev"
+
+            workingDirectory file("run/off_client")
+
+            args "--username", "OffDev"
+
+            property "forge.logging.console.level", "debug"
+            property "fml.earlyprogresswindow", "false"
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        server {
+            taskName "server"
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+mixin {
+    add sourceSets.main, "mixins.MahoragaWheelCuriosCompat.refmap.json"
+}
+
+apply from: 'libs.gradle'

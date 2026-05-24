@@ -1,0 +1,9 @@
+repositories {
+    maven {url "https://cursemaven.com" }
+}
+
+dependencies {
+    //implementation fg.deobf("curse.maven:mahoraga-wheel-1006001:5890730")
+    implementation fg.deobf("curse.maven:geckolib-388172:7553267")
+    implementation fg.deobf("curse.maven:spark-361579:4738952")
+}
