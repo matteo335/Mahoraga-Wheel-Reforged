@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:dirt"
+    },
+    "title": {
+      "translate": "advancements.save_me_mahoraga.title"
+    },
+    "description": {
+      "translate": "advancements.save_me_mahoraga.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "save_me_mahoraga_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mahoraga_reforged:with_this_sacred_treasure"
+}

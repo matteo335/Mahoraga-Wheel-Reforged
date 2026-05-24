@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "mahoraga_reforged:wheel_helmet"
+    },
+    "title": {
+      "translate": "advancements.eight_handled_sword_divergent_divine_general_sila.title"
+    },
+    "description": {
+      "translate": "advancements.eight_handled_sword_divergent_divine_general_sila.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "eight_handled_sword_divergent_divine_general_sila_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 8888
+  },
+  "parent": "mahoraga_reforged:cycle_of_rebirth_and_enlightenment"
+}

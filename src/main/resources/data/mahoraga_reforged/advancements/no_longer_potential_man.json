@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "mahoraga_reforged:wheel_helmet"
+    },
+    "title": {
+      "translate": "advancements.no_longer_potential_man.title"
+    },
+    "description": {
+      "translate": "advancements.no_longer_potential_man.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "no_longer_potential_man_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "parent": "mahoraga_reforged:forbidden_ritual"
+}

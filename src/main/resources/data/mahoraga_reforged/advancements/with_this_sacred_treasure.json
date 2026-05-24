@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "item": "mahoraga_reforged:wheel_helmet"
+    },
+    "title": {
+      "translate": "advancements.with_this_sacred_treasure.title"
+    },
+    "description": {
+      "translate": "advancements.with_this_sacred_treasure.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "with_this_sacred_treasure_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mahoraga_reforged:wheel_helmet"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  },
+  "parent": "mahoraga_reforged:eight_handles"
+}

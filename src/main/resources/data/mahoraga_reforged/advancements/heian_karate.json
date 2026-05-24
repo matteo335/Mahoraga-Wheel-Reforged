@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "mahoraga_reforged:wheel_helmet"
+    },
+    "title": {
+      "translate": "advancements.heian_karate.title"
+    },
+    "description": {
+      "translate": "advancements.heian_karate.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "heian_karate_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 1111
+  },
+  "parent": "mahoraga_reforged:with_this_sacred_treasure"
+}

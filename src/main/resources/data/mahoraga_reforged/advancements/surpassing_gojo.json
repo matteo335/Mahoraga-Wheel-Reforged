@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "mahoraga_reforged:wheel_helmet"
+    },
+    "title": {
+      "translate": "advancements.surpassing_gojo.title"
+    },
+    "description": {
+      "translate": "advancements.surpassing_gojo.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "surpassing_gojo_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 8888
+  },
+  "parent": "mahoraga_reforged:no_longer_potential_man"
+}

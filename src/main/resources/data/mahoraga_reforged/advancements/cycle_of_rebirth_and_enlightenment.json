@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "mahoraga_reforged:wheel_helmet"
+    },
+    "title": {
+      "translate": "advancements.cycle_of_rebirth_and_enlightenment.title"
+    },
+    "description": {
+      "translate": "advancements.cycle_of_rebirth_and_enlightenment.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cycle_of_rebirth_and_enlightenment_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "parent": "mahoraga_reforged:with_this_sacred_treasure"
+}
