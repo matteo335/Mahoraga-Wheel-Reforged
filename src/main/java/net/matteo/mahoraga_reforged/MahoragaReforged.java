@@ -39,10 +39,11 @@ public class MahoragaReforged {
 
     public MahoragaReforged() {
         MinecraftForge.EVENT_BUS.register(this);
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
-        SoundRegister.REGISTRY.register(bus);
-        ItemRegistry.REGISTRY.register(bus);
-        CreativeTabRegister.REGISTRY.register(bus);
+        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        SoundRegister.REGISTRY.register(eventBus);
+        ItemRegistry.ITEMS.register(eventBus);
+        CreativeTabRegister.REGISTRY.register(eventBus);
     }
 
     public static <T> void addNetworkMessage(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

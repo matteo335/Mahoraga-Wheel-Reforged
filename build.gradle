@@ -9,7 +9,7 @@ base {
 }
 
 minecraft {
-    mappings channel: "parchment", version: parchment_version
+    mappings channel: "official", version: "1.20.1"
 
     runs {
         configureEach {

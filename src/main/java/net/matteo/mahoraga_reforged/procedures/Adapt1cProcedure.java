@@ -1,6 +1,5 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import javax.annotation.Nullable;
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
 import net.matteo.mahoraga_reforged.registries.ItemRegistry;
 import net.matteo.mahoraga_reforged.item.WheelItem;
@@ -45,11 +44,7 @@ public class Adapt1cProcedure {
 
     }
 
-    public static void execute(LevelAccessor world, DamageSource damagesource, Entity entity) {
-        execute((Event)null, world, damagesource, entity);
-    }
-
-    private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity) {
+    private static void execute(Event event, LevelAccessor world, DamageSource damagesource, Entity entity) {
         if (damagesource != null && entity != null) {
             Object var10000 = ItemRegistry.WHEEL_HELMET.get();
             ItemStack var10001;
@@ -67,8 +62,7 @@ public class Adapt1cProcedure {
                             capability.genericadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                        if (entity instanceof Player) {
-                            Player _player = (Player)entity;
+                        if (entity instanceof Player _player) {
                             if (!_player.level().isClientSide()) {
                                 _player.displayClientMessage(Component.literal("Adaptation initiated for normal damage!"), false);
                             }
@@ -80,8 +74,7 @@ public class Adapt1cProcedure {
                             capability.syncPlayerVariables(entity);
                         });
                       if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt > (double)600.0F) {
-                            if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                            if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 1 gained for normal damage!"), false);
                                 }
@@ -95,11 +88,9 @@ public class Adapt1cProcedure {
                             }
 
                             Item var372 = var437.getItem();
-                            if (var372 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var372;
+                            if (var372 instanceof WheelItem armor) {
                                 if (armor instanceof GeoItem) {
-                                    if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                    if (entity instanceof LivingEntity _entGetArmor) {
                                         var437 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var437 = ItemStack.EMPTY;
@@ -109,8 +100,7 @@ public class Adapt1cProcedure {
                                 }
                             }
 
-                            if (world instanceof Level) {
-                                Level _level = (Level)world;
+                            if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -131,8 +121,7 @@ public class Adapt1cProcedure {
                             capability.syncPlayerVariables(entity);
                         });
                       if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt > (double)3600.0F) {
-                            if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                            if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 2 gained for normal damage!"), false);
                                 }
@@ -146,11 +135,9 @@ public class Adapt1cProcedure {
                             }
 
                             Item var371 = var435.getItem();
-                            if (var371 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var371;
+                            if (var371 instanceof WheelItem armor) {
                                 if (armor instanceof GeoItem) {
-                                    if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                    if (entity instanceof LivingEntity _entGetArmor) {
                                         var435 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var435 = ItemStack.EMPTY;
@@ -160,8 +147,7 @@ public class Adapt1cProcedure {
                                 }
                             }
 
-                            if (world instanceof Level) {
-                                Level _level = (Level)world;
+                            if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -182,8 +168,7 @@ public class Adapt1cProcedure {
                             capability.syncPlayerVariables(entity);
                         });
                       if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt > (double)12000.0F) {
-                            if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                            if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 3 gained for normal damage!"), false);
                                 }
@@ -197,11 +182,9 @@ public class Adapt1cProcedure {
                             }
 
                             Item var370 = var433.getItem();
-                            if (var370 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var370;
+                            if (var370 instanceof WheelItem armor) {
                                 if (armor instanceof GeoItem) {
-                                    if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                    if (entity instanceof LivingEntity _entGetArmor) {
                                         var433 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var433 = ItemStack.EMPTY;
@@ -211,8 +194,7 @@ public class Adapt1cProcedure {
                                 }
                             }
 
-                            if (world instanceof Level) {
-                                Level _level = (Level)world;
+                            if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -233,8 +215,7 @@ public class Adapt1cProcedure {
                             capability.syncPlayerVariables(entity);
                         });
                       if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt > (double)48000.0F) {
-                            if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                            if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 4 gained for normal damage!"), false);
                                 }
@@ -248,11 +229,9 @@ public class Adapt1cProcedure {
                             }
 
                             Item var369 = var431.getItem();
-                            if (var369 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var369;
+                            if (var369 instanceof WheelItem armor) {
                                 if (armor instanceof GeoItem) {
-                                    if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                    if (entity instanceof LivingEntity _entGetArmor) {
                                         var431 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var431 = ItemStack.EMPTY;
@@ -262,8 +241,7 @@ public class Adapt1cProcedure {
                                 }
                             }
 
-                            if (world instanceof Level) {
-                                Level _level = (Level)world;
+                            if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -284,15 +262,13 @@ public class Adapt1cProcedure {
                             capability.syncPlayerVariables(entity);
                         });
                       if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt > (double)120000.0F) {
-                            if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                            if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Full adaptation gained for normal damage!"), false);
                                 }
                             }
 
-                            if (entity instanceof ServerPlayer) {
-                                ServerPlayer _player = (ServerPlayer)entity;
+                            if (entity instanceof ServerPlayer _player) {
                                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:cycle_of_rebirth_and_enlightenment"));
                                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                                 if (!_ap.isDone()) {
@@ -310,11 +286,9 @@ public class Adapt1cProcedure {
                             }
 
                             Item var368 = var429.getItem();
-                            if (var368 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var368;
+                            if (var368 instanceof WheelItem armor) {
                                 if (armor instanceof GeoItem) {
-                                    if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                    if (entity instanceof LivingEntity _entGetArmor) {
                                         var429 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var429 = ItemStack.EMPTY;
@@ -324,8 +298,7 @@ public class Adapt1cProcedure {
                                 }
                             }
 
-                            if (world instanceof Level) {
-                                Level _level = (Level)world;
+                            if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {

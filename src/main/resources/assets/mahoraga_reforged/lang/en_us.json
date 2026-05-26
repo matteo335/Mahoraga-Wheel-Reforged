@@ -38,5 +38,6 @@
   "item.mahoraga_reforged.wheel_chestplate": "Wheel Chestplate",
   "advancements.surpassing_gojo.descr": "Do what 1000 years of sorcery could not: slay a true Eight-Handled Sword-Divergent Divine General Sila!!!",
   "advancements.save_me_mahoraga.descr": "Error: Fraudulence levels too great for adaptation!!!",
-  "key.mahoraga_reforged.toggle_adapt": "Toggle Blocks/Unarmed(sneak) adapt"
+  "key.mahoraga_reforged.toggle_adapt": "Toggle Blocks/Unarmed(sneak) adapt",
+  "curios.identifier.mahoraga_wheel": "Mahoraga Slot"
 }

@@ -45,43 +45,39 @@ public class ShieldAdaptProcedure {
         if (entity != null && sourceentity != null) {
             Object var10000 = ItemRegistry.WHEEL_HELMET.get();
             ItemStack var10001;
-            if (sourceentity instanceof LivingEntity) {
-                LivingEntity _entGetArmor = (LivingEntity)sourceentity;
+            if (sourceentity instanceof LivingEntity _entGetArmor) {
                 var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
             } else {
                 var10001 = ItemStack.EMPTY;
             }
 
             if (var10000 == var10001.getItem()) {
-                if (((Variables.PlayerVariables)sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables())).shieldadaptSPEC < 1.0F) {
+                if (sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).shieldadaptSPEC < 1.0F) {
                     double _setval = 1.0F;
                     sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                         capability.shieldadaptSPEC = _setval;
                         capability.syncPlayerVariables(sourceentity);
                     });
-                    if (sourceentity instanceof Player) {
-                        Player _player = (Player)sourceentity;
+                    if (sourceentity instanceof Player _player) {
                         if (!_player.level().isClientSide()) {
                             _player.displayClientMessage(Component.literal("Atemporal adaptation initiated for shield-blocking!"), false);
                         }
                     }
-                } else if (((Variables.PlayerVariables)sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables())).shieldadaptSPEC < (double)20.0F) {
-                    double _setval = ((Variables.PlayerVariables)sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables())).shieldadaptSPEC + 1.0F;
+                } else if (sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).shieldadaptSPEC < (double)20.0F) {
+                    double _setval = sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).shieldadaptSPEC + 1.0F;
                     sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                         capability.shieldadaptSPEC = _setval;
                         capability.syncPlayerVariables(sourceentity);
                     });
-                    if (((Variables.PlayerVariables)sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables())).shieldadaptSPEC >= (double)20.0F) {
-                        if (sourceentity instanceof Player) {
-                            Player _player = (Player)sourceentity;
+                    if (sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).shieldadaptSPEC >= (double)20.0F) {
+                        if (sourceentity instanceof Player _player) {
                             if (!_player.level().isClientSide()) {
                                 _player.displayClientMessage(Component.literal("Adaptation 1 gained for shield-blocking!"), false);
                             }
                         }
 
                         ItemStack var50;
-                        if (sourceentity instanceof LivingEntity) {
-                            LivingEntity _entGetArmor = (LivingEntity)sourceentity;
+                        if (sourceentity instanceof LivingEntity _entGetArmor) {
                             var50 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                         } else {
                             var50 = ItemStack.EMPTY;

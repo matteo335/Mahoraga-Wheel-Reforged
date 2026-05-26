@@ -15,28 +15,19 @@ import net.minecraft.world.item.ItemStack;
 public class FurubeYurayuraProcedure {
 
     public static void execute(Entity entity) {
-        if (entity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
-
-            if (var10000 == var10001.getItem()) {
-                if (entity instanceof ServerPlayer) {
-                    ServerPlayer _player = (ServerPlayer)entity;
-                    Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:save_me_mahoraga"));
-                    AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
-                    if (!_ap.isDone()) {
-                        for(String criteria : _ap.getRemainingCriteria()) {
-                            _player.getAdvancements().award(_adv, criteria);
+            Object wheel = ItemRegistry.WHEEL_HELMET.get();
+            if (entity instanceof LivingEntity livingEntity) {
+            if (wheel == livingEntity.getItemBySlot(EquipmentSlot.HEAD).getItem()) {
+                if (entity instanceof ServerPlayer player) {
+                    Advancement _adv = player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:save_me_mahoraga"));
+                    AdvancementProgress advancement = player.getAdvancements().getOrStartProgress(_adv);
+                    if (!advancement.isDone()) {
+                        for (String criteria : advancement.getRemainingCriteria()) {
+                            player.getAdvancements().award(_adv, criteria);
                         }
                     }
                 }
 
-                double _setval = 1200000.0F;
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                     capability.anviladapt = 1200000.0F;
                     capability.syncPlayerVariables(entity);
@@ -153,7 +144,6 @@ public class FurubeYurayuraProcedure {
                     capability.lavaadapt = 1200000.0F;
                     capability.syncPlayerVariables(entity);
                 });
-                _setval = (double)1200000.0F;
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                     capability.lightningadapt = 1200000.0F;
                     capability.syncPlayerVariables(entity);
@@ -272,7 +262,6 @@ public class FurubeYurayuraProcedure {
                     capability.syncPlayerVariables(entity);
                 });
             }
-
         }
     }
 }

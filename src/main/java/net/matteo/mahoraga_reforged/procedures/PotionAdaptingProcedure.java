@@ -23,10 +23,9 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public class PotionAdaptingProcedure {
+
     public static void execute(LevelAccessor world, Entity entity) {
         if (entity != null) {
-            double amp = 0.0F;
-            double length = 0.0F;
             Object var10000 = ItemRegistry.WHEEL_HELMET.get();
             ItemStack var10001;
             if (entity instanceof LivingEntity _entGetArmor) {
@@ -265,7 +264,7 @@ public class PotionAdaptingProcedure {
                             }
 
                             Item var106 = var128.getItem();
-                            if (var106 instanceof WheelItem armor) {
+                            if (var106 instanceof WheelItem) {
                                 if (entity instanceof LivingEntity _entGetArmor) {
                                     var128 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                 } else {

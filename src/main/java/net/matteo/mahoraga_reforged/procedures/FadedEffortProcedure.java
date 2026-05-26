@@ -50,9 +50,8 @@ public class FadedEffortProcedure {
                     }
 
                     if (var10000.getItem() == ItemRegistry.WHEEL_HELMET.get()) {
-                        double _setval = 8888.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionOFFENCEadapt = _setval;
+                            capability.potionOFFENCEadapt = 8888.0F;
                             capability.syncPlayerVariables(entity);
                         });
                         if (entity instanceof Player _player) {
@@ -65,9 +64,8 @@ public class FadedEffortProcedure {
                     }
                 }
 
-                double something = 0.0F;
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.potionOFFENCEadapt = something;
+                    capability.potionOFFENCEadapt = 0.0F;
                     capability.syncPlayerVariables(entity);
                 });
                 AtomicReference<IItemHandler> _iitemhandlerref = new AtomicReference<>();
@@ -91,67 +89,61 @@ public class FadedEffortProcedure {
             if (!world.getLevelData().getGameRules().getBoolean(CustomGameRulesRegister.KEEP_ADAPTATIONS_ON_DEATH)) {
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).handassaultadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        double _setval = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.handassaultadapt = _setval;
+                            capability.handassaultadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        double _setval = Mth.nextInt(RandomSource.create(), 2, 27);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.handassaultadapt = _setval;
+                            capability.handassaultadapt = Mth.nextInt(RandomSource.create(), 2, 27);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    double something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.handassaultadapt = something;
+                        capability.handassaultadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
-                String _setval = " ";
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.assaultadaptedlist = _setval;
+                    capability.assaultadaptedlist = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.AdvancedAssaultAdaptlist = _setval;
+                    capability.AdvancedAssaultAdaptlist = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.acquiredimmunity = _setval;
+                    capability.acquiredimmunity = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.L0customadapt = _setval;
+                    capability.L0customadapt = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.L1customadapt = _setval;
+                    capability.L1customadapt = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.L2customadapt = _setval;
+                    capability.L2customadapt = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.L3customadapt = _setval;
+                    capability.L3customadapt = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.L4customadapt = _setval;
+                    capability.L4customadapt = " ";
                     capability.syncPlayerVariables(entity);
                 });
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.L5customadapt = _setval;
+                    capability.L5customadapt = " ";
                     capability.syncPlayerVariables(entity);
                 });
-                double something = 0.0F;
-                final double final_something = something;
                 entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                    capability.newdarkadapt = final_something;
+                    capability.newdarkadapt = 0.0F;
                     capability.syncPlayerVariables(entity);
                 });
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).anviladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
@@ -161,1208 +153,1044 @@ public class FadedEffortProcedure {
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.anviladapt = 0.0F;
+                            capability.anviladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.anviladapt = final_something;
+                        capability.anviladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).arrowadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.arrowadapt = final_something;
+                            capability.arrowadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.arrowadapt = final_something;
+                            capability.arrowadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.arrowadapt = final_something;
+                        capability.arrowadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).badrespawnadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.badrespawnadapt = final_something;
+                            capability.badrespawnadapt = 1.0;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.badrespawnadapt = final_something;
+                            capability.badrespawnadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.badrespawnadapt = final_something;
+                        capability.badrespawnadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).cactusadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.cactusadapt = final_something;
+                            capability.cactusadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.cactusadapt = final_something;
+                            capability.cactusadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.cactusadapt = final_something;
+                        capability.cactusadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).crammingadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.crammingadapt = final_something;
+                            capability.crammingadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.crammingadapt = final_something;
+                            capability.crammingadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.crammingadapt = final_something;
+                        capability.crammingadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).dragonbreathadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.dragonbreathadapt = final_something;
+                            capability.dragonbreathadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.dragonbreathadapt = final_something;
+                            capability.dragonbreathadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.dragonbreathadapt = final_something;
+                        capability.dragonbreathadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).drownadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.drownadapt = final_something;
+                            capability.drownadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.drownadapt = final_something;
+                            capability.drownadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.drownadapt = final_something;
+                        capability.drownadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).dryoutadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.dryoutadapt = final_something;
+                            capability.dryoutadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.dryoutadapt = final_something;
+                            capability.dryoutadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.dryoutadapt = final_something;
+                        capability.dryoutadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.explosionadapt = final_something;
+                            capability.explosionadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.explosionadapt = final_something;
+                            capability.explosionadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.explosionadapt = final_something;
+                        capability.explosionadapt = 0.0;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).falladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.falladapt = final_something;
+                            capability.falladapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.falladapt = final_something;
+                            capability.falladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.falladapt = final_something;
+                        capability.falladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).fallingblockadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fallingblockadapt = final_something;
+                            capability.fallingblockadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fallingblockadapt = final_something;
+                            capability.fallingblockadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.fallingblockadapt = final_something;
+                        capability.fallingblockadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).fallingstaladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fallingstaladapt = final_something;
+                            capability.fallingstaladapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fallingstaladapt = final_something;
+                            capability.fallingstaladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.fallingstaladapt = final_something;
+                        capability.fallingstaladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).fireballadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fireballadapt = final_something;
+                            capability.fireballadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fireballadapt = final_something;
+                            capability.fireballadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.fireballadapt = final_something;
+                        capability.fireballadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).fireworkadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fireworkadapt = final_something;
+                            capability.fireworkadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.fireworkadapt = final_something;
+                            capability.fireworkadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.fireworkadapt = final_something;
+                        capability.fireworkadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).flyintowalladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.flyintowalladapt = final_something;
+                            capability.flyintowalladapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.flyintowalladapt = final_something;
+                            capability.flyintowalladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.flyintowalladapt = final_something;
+                        capability.flyintowalladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).freezeadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.freezeadapt = final_something;
+                            capability.freezeadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.freezeadapt = final_something;
+                            capability.freezeadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.freezeadapt = final_something;
+                        capability.freezeadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericswordadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericswordadapt = final_something;
+                            capability.genericswordadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericswordadapt = final_something;
+                            capability.genericswordadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.genericswordadapt = final_something;
+                        capability.genericswordadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericpickadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericpickadapt = final_something;
+                            capability.genericpickadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericpickadapt = final_something;
+                            capability.genericpickadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.genericpickadapt = final_something;
+                        capability.genericpickadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericshoveladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericshoveladapt = final_something;
+                            capability.genericshoveladapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericshoveladapt = final_something;
+                            capability.genericshoveladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.genericshoveladapt = final_something;
+                        capability.genericshoveladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).generichoeadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.generichoeadapt = final_something;
+                            capability.generichoeadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.generichoeadapt = final_something;
+                            capability.generichoeadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.generichoeadapt = final_something;
+                        capability.generichoeadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericaxeadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericaxeadapt = final_something;
+                            capability.genericaxeadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericaxeadapt = final_something;
+                            capability.genericaxeadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.genericaxeadapt = final_something;
+                        capability.genericaxeadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericitemadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericitemadapt = final_something;
+                            capability.genericitemadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericitemadapt = final_something;
+                            capability.genericitemadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.genericitemadapt = final_something;
+                        capability.genericitemadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericadapt = final_something;
+                            capability.genericadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.genericadapt = final_something;
+                            capability.genericadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.genericadapt = final_something;
+                        capability.genericadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).generickilladapt < 1.0F) && 555 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 25)) {
-                        something = 150000.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.generickilladapt = final_something;
+                            capability.generickilladapt = 150000.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), (int)Math.round(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).generickilladapt / (double)2.0F), (int)Math.round(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).generickilladapt));
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.generickilladapt = final_something;
+                            capability.generickilladapt = Mth.nextInt(RandomSource.create(), (int)Math.round(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).generickilladapt / (double)2.0F), (int)Math.round(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).generickilladapt));
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.generickilladapt = final_something;
+                        capability.generickilladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).hotflooradapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.hotflooradapt = final_something;
+                            capability.hotflooradapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.hotflooradapt = final_something;
+                            capability.hotflooradapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.hotflooradapt = final_something;
+                        capability.hotflooradapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).infireadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.infireadapt = final_something;
+                            capability.infireadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.infireadapt = final_something;
+                            capability.infireadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.infireadapt = final_something;
+                        capability.infireadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).inwalladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.inwalladapt = final_something;
+                            capability.inwalladapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.inwalladapt = final_something;
+                            capability.inwalladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.inwalladapt = final_something;
+                        capability.inwalladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).indirectmagicadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.indirectmagicadapt = final_something;
+                            capability.indirectmagicadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.indirectmagicadapt = final_something;
+                            capability.indirectmagicadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.indirectmagicadapt = final_something;
+                        capability.indirectmagicadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).lavaadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.lavaadapt = final_something;
+                            capability.lavaadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.lavaadapt = final_something;
+                            capability.lavaadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.lavaadapt = final_something;
+                        capability.lavaadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).lightningadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.lightningadapt = final_something;
+                            capability.lightningadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.lightningadapt = final_something;
+                            capability.lightningadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.lightningadapt = final_something;
+                        capability.lightningadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).magicadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.magicadapt = final_something;
+                            capability.magicadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.magicadapt = final_something;
+                            capability.magicadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.magicadapt = final_something;
+                        capability.magicadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).mobattackadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.mobattackadapt = final_something;
+                            capability.mobattackadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.mobattackadapt = final_something;
+                            capability.mobattackadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.mobattackadapt = final_something;
+                        capability.mobattackadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).mobattnoaggroadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.mobattnoaggroadapt = final_something;
+                            capability.mobattnoaggroadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.mobattnoaggroadapt = final_something;
+                            capability.mobattnoaggroadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.mobattnoaggroadapt = final_something;
+                        capability.mobattnoaggroadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).mobprojectileadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.mobprojectileadapt = final_something;
+                            capability.mobprojectileadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.mobprojectileadapt = final_something;
+                            capability.mobprojectileadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.mobprojectileadapt = final_something;
+                        capability.mobprojectileadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).onfireadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.onfireadapt = final_something;
+                            capability.onfireadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.onfireadapt = final_something;
+                            capability.onfireadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.onfireadapt = final_something;
+                        capability.onfireadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).outofworldadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.outofworldadapt = final_something;
+                            capability.outofworldadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.outofworldadapt = final_something;
+                            capability.outofworldadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.outofworldadapt = final_something;
+                        capability.outofworldadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).outsideborderadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.outsideborderadapt = final_something;
+                            capability.outsideborderadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.outsideborderadapt = final_something;
+                            capability.outsideborderadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.outsideborderadapt = final_something;
+                        capability.outsideborderadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerattackadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.playerattackadapt = final_something;
+                            capability.playerattackadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.playerattackadapt = final_something;
+                            capability.playerattackadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.playerattackadapt = final_something;
+                        capability.playerattackadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.playerexplosionadapt = final_something;
+                            capability.playerexplosionadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.playerexplosionadapt = final_something;
+                            capability.playerexplosionadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.playerexplosionadapt = final_something;
+                        capability.playerexplosionadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.sonicboomadapt = final_something;
+                            capability.sonicboomadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.sonicboomadapt = final_something;
+                            capability.sonicboomadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.sonicboomadapt = final_something;
+                        capability.sonicboomadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.stalagmiteadapt = final_something;
+                            capability.stalagmiteadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.stalagmiteadapt = final_something;
+                            capability.stalagmiteadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.stalagmiteadapt = final_something;
+                        capability.stalagmiteadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.starveadapt = final_something;
+                            capability.starveadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.starveadapt = final_something;
+                            capability.starveadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.starveadapt = final_something;
+                        capability.starveadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stingadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.stingadapt = final_something;
+                            capability.stingadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.stingadapt = final_something;
+                            capability.stingadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.stingadapt = final_something;
+                        capability.stingadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sweetberryadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.sweetberryadapt = final_something;
+                            capability.sweetberryadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.sweetberryadapt = final_something;
+                            capability.sweetberryadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.sweetberryadapt = final_something;
+                        capability.sweetberryadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).thornsadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.thornsadapt = final_something;
+                            capability.thornsadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.thornsadapt = final_something;
+                            capability.thornsadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.thornsadapt = final_something;
+                        capability.thornsadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).thrownadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.thrownadapt = final_something;
+                            capability.thrownadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.thrownadapt = final_something;
+                            capability.thrownadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.thrownadapt = final_something;
+                        capability.thrownadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).tridentadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.tridentadapt = final_something;
+                            capability.tridentadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.tridentadapt = final_something;
+                            capability.tridentadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.tridentadapt = final_something;
+                        capability.tridentadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).unattributedfireballadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.unattributedfireballadapt = final_something;
+                            capability.unattributedfireballadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.unattributedfireballadapt = final_something;
+                            capability.unattributedfireballadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.unattributedfireballadapt = final_something;
+                        capability.unattributedfireballadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).witheradapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.witheradapt = final_something;
+                            capability.witheradapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.witheradapt = final_something;
+                            capability.witheradapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.witheradapt = final_something;
+                        capability.witheradapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).witherskulladapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.witherskulladapt = final_something;
+                            capability.witherskulladapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.witherskulladapt = final_something;
+                            capability.witherskulladapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.witherskulladapt = final_something;
+                        capability.witherskulladapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).shieldadaptSPEC < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.shieldadaptSPEC = final_something;
+                            capability.shieldadaptSPEC = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.shieldadaptSPEC = final_something;
+                            capability.shieldadaptSPEC = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.shieldadaptSPEC = final_something;
+                        capability.shieldadaptSPEC = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).armouradaptSPEC < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.armouradaptSPEC = final_something;
+                            capability.armouradaptSPEC = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.armouradaptSPEC = final_something;
+                            capability.armouradaptSPEC = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.armouradaptSPEC = final_something;
+                        capability.armouradaptSPEC = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = final_something;
+                            capability.potionDEFadapt = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = final_something;
+                            capability.potionDEFadapt = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.potionDEFadapt = final_something;
+                        capability.potionDEFadapt = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).enchantAdaptSPEC < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.enchantAdaptSPEC = final_something;
+                            capability.enchantAdaptSPEC = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.enchantAdaptSPEC = final_something;
+                            capability.enchantAdaptSPEC = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.enchantAdaptSPEC = final_something;
+                        capability.enchantAdaptSPEC = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
 
                 if (!(entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).armouradaptSPEC < 1.0F) && 2 != Mth.nextInt(RandomSource.create(), 1, 3)) {
                     if (2 == Mth.nextInt(RandomSource.create(), 1, 2)) {
-                        something = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.armouradaptSPEC = final_something;
+                            capability.armouradaptSPEC = 1.0F;
                             capability.syncPlayerVariables(entity);
                         });
                     } else {
-                        something = Mth.nextInt(RandomSource.create(), 2, 500);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.armouradaptSPEC = final_something;
+                            capability.armouradaptSPEC = Mth.nextInt(RandomSource.create(), 2, 500);
                             capability.syncPlayerVariables(entity);
                         });
                     }
                 } else {
-                    something = 0.0F;
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                        capability.armouradaptSPEC = final_something;
+                        capability.armouradaptSPEC = 0.0F;
                         capability.syncPlayerVariables(entity);
                     });
                 }
             }
-
         }
     }
 }

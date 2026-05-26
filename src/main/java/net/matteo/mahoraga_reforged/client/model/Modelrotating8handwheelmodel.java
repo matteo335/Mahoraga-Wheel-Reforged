@@ -1,7 +1,7 @@
 package net.matteo.mahoraga_reforged.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -15,6 +15,10 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+@Mod.EventBusSubscriber(modid = "mahoraga_reforged", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class Modelrotating8handwheelmodel<T extends Entity> extends EntityModel<T> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("mahoraga_reforged", "modelrotating_8handwheelmodel"), "main");
     public final ModelPart Head;
@@ -41,7 +45,6 @@ public class Modelrotating8handwheelmodel<T extends Entity> extends EntityModel<
     }
 
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.Head.yRot = headPitch / (180F / (float)Math.PI);
+        this.Head.yRot = headPitch / (180F / (float) Math.PI);
     }
 }
-

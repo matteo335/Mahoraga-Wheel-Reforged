@@ -45,7 +45,6 @@ public class KeyRegister {
             if (Minecraft.getInstance().screen == null) {
                 TOGGLE_ADAPT.consumeClick();
             }
-
         }
     }
 }

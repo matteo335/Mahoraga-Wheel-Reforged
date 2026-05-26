@@ -1,7 +1,22 @@
+
 package net.matteo.mahoraga_reforged.network;
 
+import java.util.function.Supplier;
 import net.matteo.mahoraga_reforged.MahoragaReforged;
-
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
@@ -17,31 +32,10 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.saveddata.SavedData;
-
-import java.util.Objects;
-import java.util.function.Supplier;
-
-@EventBusSubscriber(
-        bus = Bus.MOD
-)
+@EventBusSubscriber(bus = Bus.MOD)
 public class Variables {
-    public static final Capability<PlayerVariables> PLAYER_VARIABLES_CAPABILITY = CapabilityManager.get(new CapabilityToken<PlayerVariables>() {
+    public static final Capability<PlayerVariables> PLAYER_VARIABLES_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {
     });
 
     @SubscribeEvent
@@ -60,7 +54,7 @@ public class Variables {
         @SubscribeEvent
         public static void onPlayerLoggedInSyncPlayerVariables(PlayerEvent.PlayerLoggedInEvent event) {
             if (!event.getEntity().level().isClientSide()) {
-                (event.getEntity().getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables())).syncPlayerVariables(event.getEntity());
+                event.getEntity().getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables()).syncPlayerVariables(event.getEntity());
             }
 
         }
@@ -193,38 +187,19 @@ public class Variables {
     }
 
     public static class WorldVariables extends SavedData {
-        public static final String DATA_NAME = "mahoraga_reforged_worldvariables";
         static WorldVariables clientSide = new WorldVariables();
 
         public static WorldVariables load(CompoundTag tag) {
-            WorldVariables data = new WorldVariables();
-            data.read(tag);
-            return data;
-        }
-
-        public void read(CompoundTag nbt) {
+            return new WorldVariables();
         }
 
         public CompoundTag save(CompoundTag nbt) {
             return nbt;
         }
 
-        public void syncData(LevelAccessor world) {
-            this.setDirty();
-            if (world instanceof Level level) {
-                if (!level.isClientSide()) {
-                    SimpleChannel var10000 = MahoragaReforged.PACKET_HANDLER;
-                    PacketDistributor var10001 = PacketDistributor.DIMENSION;
-                    Objects.requireNonNull(level);
-                    var10000.send(var10001.with(level::dimension), new SavedDataSyncMessage(1, this));
-                }
-            }
-
-        }
-
         public static WorldVariables get(LevelAccessor world) {
             if (world instanceof ServerLevel level) {
-                return (WorldVariables)level.getDataStorage().computeIfAbsent(WorldVariables::load, WorldVariables::new, "mahoraga_reforged_worldvariables");
+                return level.getDataStorage().computeIfAbsent(WorldVariables::load, WorldVariables::new, "mahoraga_reforged_worldvars");
             } else {
                 return clientSide;
             }
@@ -232,7 +207,6 @@ public class Variables {
     }
 
     public static class MapVariables extends SavedData {
-        public static final String DATA_NAME = "mahoraga_reforged_mapvariables";
         public double delayAdaptations = 0.0F;
         static MapVariables clientSide = new MapVariables();
 
@@ -251,17 +225,9 @@ public class Variables {
             return nbt;
         }
 
-        public void syncData(LevelAccessor world) {
-            this.setDirty();
-            if (world instanceof Level && !world.isClientSide()) {
-                MahoragaReforged.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), new SavedDataSyncMessage(0, this));
-            }
-
-        }
-
         public static MapVariables get(LevelAccessor world) {
             if (world instanceof ServerLevelAccessor serverLevelAcc) {
-                return serverLevelAcc.getLevel().getServer().getLevel(Level.OVERWORLD).getDataStorage().computeIfAbsent(MapVariables::load, MapVariables::new, "mahoraga_reforged_mapvariables");
+                return serverLevelAcc.getLevel().getServer().getLevel(Level.OVERWORLD).getDataStorage().computeIfAbsent(MapVariables::load, MapVariables::new, "mahoraga_reforged_mapvars");
             } else {
                 return clientSide;
             }
@@ -276,11 +242,10 @@ public class Variables {
             this.type = buffer.readInt();
             CompoundTag nbt = buffer.readNbt();
             if (nbt != null) {
-                this.data = (this.type == 0 ? new MapVariables() : new WorldVariables());
-                if (this.data instanceof MapVariables mapVariables) {
+                this.data = this.type == 0 ? new MapVariables() : new WorldVariables();
+                SavedData var5 = this.data;
+                if (var5 instanceof MapVariables mapVariables) {
                     mapVariables.read(nbt);
-                } else if (this.data instanceof WorldVariables worldVariables) {
-                    worldVariables.read(nbt);
                 }
             }
 
@@ -296,6 +261,7 @@ public class Variables {
             if (message.data != null) {
                 buffer.writeNbt(message.data.save(new CompoundTag()));
             }
+
         }
 
         public static void handler(SavedDataSyncMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
@@ -315,6 +281,7 @@ public class Variables {
     }
 
     @EventBusSubscriber
+    @SuppressWarnings("unused")
     private static class PlayerVariablesProvider implements ICapabilitySerializable<Tag> {
         private final PlayerVariables playerVariables = new PlayerVariables();
         private final LazyOptional<PlayerVariables> instance = LazyOptional.of(() -> this.playerVariables);
@@ -324,7 +291,6 @@ public class Variables {
             if (event.getObject() instanceof Player && !(event.getObject() instanceof FakePlayer)) {
                 event.addCapability(new ResourceLocation("mahoraga_reforged", "player_variables"), new PlayerVariablesProvider());
             }
-
         }
 
         public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
@@ -340,7 +306,6 @@ public class Variables {
         }
     }
 
-    /// WHAT THE FUCK IS THIS MCREATOR CODE
     public static class PlayerVariables {
         public String acquiredimmunity = "\"\"";
         public String searchtext = "\"\"";
