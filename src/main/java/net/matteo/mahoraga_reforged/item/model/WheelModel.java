@@ -6,6 +6,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
+@SuppressWarnings("removal")
 public class WheelModel extends GeoModel<WheelItem> {
     public ResourceLocation getAnimationResource(WheelItem object) {
         return new ResourceLocation("mahoraga_reforged", "animations/wheel.animation.json");

@@ -1,7 +1,5 @@
 package net.matteo.mahoraga_reforged.utils;
 
-import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL_HELMET;
-
 import top.theillusivec4.curios.api.CuriosApi;
 
 import net.minecraft.world.entity.LivingEntity;

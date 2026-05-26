@@ -3,6 +3,7 @@ package net.matteo.mahoraga_reforged.compats.curios;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
+
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
 
@@ -41,7 +42,7 @@ public final class GeoCurioArmorRenderer<T extends Item & GeoItem> extends GeoAr
 
             @Override
             public ResourceLocation getAnimationResource(T animatable) {
-                return animationPath == null ? null : ResourceLocation.fromNamespaceAndPath("mahoraga_reforged", animationPath);
+                return ResourceLocation.fromNamespaceAndPath("mahoraga_reforged", animationPath);
             }
         });
     }

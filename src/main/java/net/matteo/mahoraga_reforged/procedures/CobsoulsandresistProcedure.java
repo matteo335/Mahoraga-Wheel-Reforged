@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+@SuppressWarnings("removal")
 public class CobsoulsandresistProcedure {
 
     public static void execute(LevelAccessor world, LivingEntity entity) {
@@ -120,13 +121,11 @@ public class CobsoulsandresistProcedure {
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                         capability.sweetberryadapt += 1.0F;
                         capability.syncPlayerVariables(entity);
-                        MahoragaReforged.LOGGER.info(capability.sweetberryadapt);
                     });
                 } else {
                     entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                         capability.sweetberryadapt = 1.0F;
                         capability.syncPlayerVariables(entity);
-                        MahoragaReforged.LOGGER.info(capability.sweetberryadapt);
                     });
 
                     if (entity instanceof Player player) {

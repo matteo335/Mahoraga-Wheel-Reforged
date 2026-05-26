@@ -1,7 +1,6 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL_HELMET;
-
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
 import net.matteo.mahoraga_reforged.network.Variables;
 
@@ -21,6 +20,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
+@SuppressWarnings("removal")
 public class WheelTick4Procedure {
     public static void execute(LevelAccessor world, LivingEntity entity) {
         if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt >= 1.0F && entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt <= (double) (12000 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {

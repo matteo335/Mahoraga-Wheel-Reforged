@@ -1,6 +1,5 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import net.matteo.mahoraga_reforged.MahoragaReforged;
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
 import net.matteo.mahoraga_reforged.registries.ItemRegistry;
 import net.matteo.mahoraga_reforged.network.Variables;
@@ -18,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.registries.ForgeRegistries;
 
+@SuppressWarnings("removal")
 public class MessageAndSoundAndRotateAnimAndCapabilityIncrement {
 
     public static void execute(LevelAccessor world, Entity entity) {
@@ -1193,7 +1193,6 @@ public class MessageAndSoundAndRotateAnimAndCapabilityIncrement {
             entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                 capability.sweetberryadapt = entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sweetberryadapt + 1.0F;
                 capability.syncPlayerVariables(entity);
-                MahoragaReforged.LOGGER.info(capability.sweetberryadapt);
             });
         }
 

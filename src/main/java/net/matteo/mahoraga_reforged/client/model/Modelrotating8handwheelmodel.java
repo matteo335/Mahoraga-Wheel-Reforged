@@ -18,7 +18,7 @@ import net.minecraft.world.entity.Entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-@Mod.EventBusSubscriber(modid = "mahoraga_reforged", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@SuppressWarnings("removal")
 public class Modelrotating8handwheelmodel<T extends Entity> extends EntityModel<T> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("mahoraga_reforged", "modelrotating_8handwheelmodel"), "main");
     public final ModelPart Head;
