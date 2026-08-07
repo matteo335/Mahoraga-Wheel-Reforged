@@ -5,7 +5,7 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_version} -&- ${minecraft_version}"
+    archivesName = "${mod_id}-${mod_version}-&-${minecraft_version}"
 }
 
 minecraft {
@@ -63,3 +63,15 @@ mixin {
 }
 
 apply from: 'libs.gradle'
+
+processResources {
+    var replaceProperties = [
+            mod_version: mod_version,
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching("META-INF/mods.toml") {
+        expand replaceProperties
+    }
+}

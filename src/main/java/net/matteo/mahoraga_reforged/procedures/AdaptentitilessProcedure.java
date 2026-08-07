@@ -1,9 +1,10 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
 import net.matteo.mahoraga_reforged.item.WheelItem;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import software.bernie.geckolib.animatable.GeoItem;
 
@@ -48,16 +49,10 @@ public class AdaptentitilessProcedure {
     }
 
     private static void execute(Event event, LevelAccessor world, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
-        if (damagesource != null && entity != null && sourceentity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
+        if (entity instanceof LivingEntity living) {
 
-            if (var10000 == var10001.getItem() && (damagesource.is(DamageTypes.PLAYER_ATTACK) || damagesource.is(DamageTypes.MOB_ATTACK) || damagesource.is(DamageTypes.MOB_ATTACK_NO_AGGRO))) {
+            if ((living.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(living).getItem() == WHEEL.get())
+                    && (damagesource.is(DamageTypes.PLAYER_ATTACK) || damagesource.is(DamageTypes.MOB_ATTACK) || damagesource.is(DamageTypes.MOB_ATTACK_NO_AGGRO))) {
                 ItemStack var331;
                 if (sourceentity instanceof LivingEntity) {
                     LivingEntity _livEnt = (LivingEntity)sourceentity;
@@ -1545,14 +1540,8 @@ public class AdaptentitilessProcedure {
                                     }
                                 } else {
                                     Item var386 = Blocks.AIR.asItem();
-                                    if (sourceentity instanceof LivingEntity) {
-                                        LivingEntity _livEnt = (LivingEntity)sourceentity;
-                                        var10001 = _livEnt.getMainHandItem();
-                                    } else {
-                                        var10001 = ItemStack.EMPTY;
-                                    }
 
-                                    if (var386 == var10001.getItem()) {
+                                    if (var386 == living.getMainHandItem().getItem()) {
                                       if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).mobattackadapt < 1.0F) {
                                             double _setval = 1.0F;
                                             entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {

@@ -1,10 +1,11 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.MahoragaReforged;
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 import net.matteo.mahoraga_reforged.item.WheelItem;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 import software.bernie.geckolib.animatable.GeoItem;
 
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -31,7 +32,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -49,35 +49,13 @@ public class ArmourAdaptAndWeaknessProcedure {
     }
 
     private static void execute(LevelAccessor world, Entity entity, Entity sourceentity, double amount) {
-        if (entity != null && sourceentity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
+        if (entity instanceof LivingEntity living && sourceentity instanceof LivingEntity source) {
+            if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
 
-            if (var10000 == var10001.getItem()) {
-                if (sourceentity instanceof LivingEntity _livEnt) {
-                    var10001 = _livEnt.getMainHandItem();
-                } else {
-                    var10001 = ItemStack.EMPTY;
-                }
+                if (3 <= source.getMainHandItem().getEnchantmentLevel(Enchantments.SMITE)) {
+                    if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SMITE, living.getMainHandItem()) != 0) {
 
-                if (3 <= var10001.getEnchantmentLevel(Enchantments.SMITE)) {
-                    Enchantment var65 = Enchantments.SMITE;
-                    if (sourceentity instanceof LivingEntity _livEnt) {
-                        var10001 = _livEnt.getMainHandItem();
-                    }
-
-                    if (EnchantmentHelper.getItemEnchantmentLevel(var65, var10001) != 0) {
-                        Item var66 = Items.NETHERITE_SWORD;
-                        if (sourceentity instanceof LivingEntity _livEnt) {
-                            var10001 = _livEnt.getMainHandItem();
-                        }
-
-                        if (var66 == var10001.getItem()) {
+                        if (Items.NETHERITE_SWORD == living.getMainHandItem().getItem()) {
                             RandomSource var91 = RandomSource.create();
                             ItemStack var10004;
                             if (sourceentity instanceof LivingEntity _livEnt) {
@@ -95,7 +73,7 @@ public class ArmourAdaptAndWeaknessProcedure {
                                 }
 
                                 if (world instanceof ServerLevel _level) {
-                                    ItemEntity entityToSpawn = new ItemEntity(_level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(ItemRegistry.WHEEL_HELMET.get()));
+                                    ItemEntity entityToSpawn = new ItemEntity(_level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(WHEEL.get()));
                                     entityToSpawn.setPickUpDelay(123);
                                     _level.addFreshEntity(entityToSpawn);
                                 }
@@ -105,14 +83,7 @@ public class ArmourAdaptAndWeaknessProcedure {
                 }
             }
 
-            var10000 = ItemRegistry.WHEEL_HELMET.get();
-            if (sourceentity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
-
-            if (var10000 == var10001.getItem()) {
+            if (WHEEL.get() == source.getItemBySlot(EquipmentSlot.HEAD).getItem() || WHEEL.get() == CuriosUtils.getStack(source).getItem()) {
                 int var68;
                 if (entity instanceof LivingEntity _livEnt) {
                     var68 = _livEnt.getArmorValue();

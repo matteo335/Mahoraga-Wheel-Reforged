@@ -1,9 +1,12 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
+
 import net.matteo.mahoraga_reforged.item.WheelItem;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import software.bernie.geckolib.animatable.GeoItem;
 
@@ -46,18 +49,10 @@ public class Adapt2bProcedure {
     }
 
     private static void execute(Event event, LevelAccessor world, DamageSource damagesource, Entity entity) {
-        if (damagesource != null && entity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
-
-            if (var10000 == var10001.getItem()) {
+        if (entity instanceof LivingEntity living) {
+            if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
                 if (damagesource.is(DamageTypes.PLAYER_EXPLOSION)) {
-                  if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < 1.0F) {
+                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < 1.0F) {
                         double _setval = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.playerexplosionadapt = _setval;
@@ -68,13 +63,13 @@ public class Adapt2bProcedure {
                                 _player.displayClientMessage(Component.literal("Adaptation initiated for player explosion damage!"), false);
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double)600.0F) {
-                        double _setval = (double)Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double) 600.0F) {
+                        double _setval = (double) Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.playerexplosionadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double)600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double) 600.0F) {
                             if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 1 gained for player explosion damage!"), false);
@@ -109,19 +104,19 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double)3600.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double) 3600.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, 0, false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
+                        double _setval = (double) Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.playerexplosionadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double)3600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double) 3600.0F) {
                             if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 2 gained for player explosion damage!"), false);
@@ -156,19 +151,19 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double)12000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double) 12000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(1, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
+                        double _setval = (double) Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.playerexplosionadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double)12000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double) 12000.0F) {
                             if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 3 gained for player explosion damage!"), false);
@@ -203,19 +198,19 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double)48000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double) 48000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(2, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
+                        double _setval = (double) Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.playerexplosionadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double)48000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double) 48000.0F) {
                             if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 4 gained for player explosion damage!"), false);
@@ -250,19 +245,19 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt < (double) 120000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(3, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
+                        double _setval = (double) Math.round(1.1 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.playerexplosionadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double)120000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt > (double) 120000.0F) {
                             if (entity instanceof Player _player) {
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Full adaptation gained for player explosion damage!"), false);
@@ -273,7 +268,7 @@ public class Adapt2bProcedure {
                                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:cycle_of_rebirth_and_enlightenment"));
                                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                                 if (!_ap.isDone()) {
-                                    for(String criteria : _ap.getRemainingCriteria()) {
+                                    for (String criteria : _ap.getRemainingCriteria()) {
                                         _player.getAdvancements().award(_adv, criteria);
                                     }
                                 }
@@ -288,10 +283,10 @@ public class Adapt2bProcedure {
 
                             Item var167 = var193.getItem();
                             if (var167 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var167;
+                                WheelItem armor = (WheelItem) var167;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var193 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var193 = ItemStack.EMPTY;
@@ -302,7 +297,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -310,7 +305,7 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt >= (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).playerexplosionadapt >= (double) 120000.0F) {
                         if (world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) == 5) {
                             if (event != null && event.isCancelable()) {
                                 event.setCanceled(true);
@@ -326,27 +321,27 @@ public class Adapt2bProcedure {
                 }
 
                 if (damagesource.is(DamageTypes.SONIC_BOOM)) {
-                  if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < 1.0F) {
+                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < 1.0F) {
                         double _setval = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.sonicboomadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
                         if (entity instanceof Player) {
-                            Player _player = (Player)entity;
+                            Player _player = (Player) entity;
                             if (!_player.level().isClientSide()) {
                                 _player.displayClientMessage(Component.literal("Adaptation initiated for sonic damage!"), false);
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double)600.0F) {
-                        double _setval = (double)Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double) 600.0F) {
+                        double _setval = (double) Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.sonicboomadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double)600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double) 600.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 1 gained for sonic damage!"), false);
                                 }
@@ -361,10 +356,10 @@ public class Adapt2bProcedure {
 
                             Item var177 = var211.getItem();
                             if (var177 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var177;
+                                WheelItem armor = (WheelItem) var177;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var211 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var211 = ItemStack.EMPTY;
@@ -375,7 +370,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -383,21 +378,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double)3600.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double) 3600.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, 0, false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
+                        double _setval = (double) Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.sonicboomadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double)3600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double) 3600.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 2 gained for sonic damage!"), false);
                                 }
@@ -412,10 +407,10 @@ public class Adapt2bProcedure {
 
                             Item var176 = var209.getItem();
                             if (var176 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var176;
+                                WheelItem armor = (WheelItem) var176;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var209 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var209 = ItemStack.EMPTY;
@@ -426,7 +421,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -434,21 +429,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double)12000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double) 12000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(1, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
+                        double _setval = (double) Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.sonicboomadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double)12000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double) 12000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 3 gained for sonic damage!"), false);
                                 }
@@ -463,10 +458,10 @@ public class Adapt2bProcedure {
 
                             Item var175 = var207.getItem();
                             if (var175 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var175;
+                                WheelItem armor = (WheelItem) var175;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var207 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var207 = ItemStack.EMPTY;
@@ -477,7 +472,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -485,21 +480,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double)48000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double) 48000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(2, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
+                        double _setval = (double) Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.sonicboomadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double)48000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double) 48000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 4 gained for sonic damage!"), false);
                                 }
@@ -514,10 +509,10 @@ public class Adapt2bProcedure {
 
                             Item var174 = var205.getItem();
                             if (var174 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var174;
+                                WheelItem armor = (WheelItem) var174;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var205 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var205 = ItemStack.EMPTY;
@@ -528,7 +523,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -536,32 +531,32 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt < (double) 120000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(3, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
+                        double _setval = (double) Math.round(1.09 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.sonicboomadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double)120000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt > (double) 120000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Full adaptation gained for sonic damage!"), false);
                                 }
                             }
 
                             if (entity instanceof ServerPlayer) {
-                                ServerPlayer _player = (ServerPlayer)entity;
+                                ServerPlayer _player = (ServerPlayer) entity;
                                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:cycle_of_rebirth_and_enlightenment"));
                                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                                 if (!_ap.isDone()) {
-                                    for(String criteria : _ap.getRemainingCriteria()) {
+                                    for (String criteria : _ap.getRemainingCriteria()) {
                                         _player.getAdvancements().award(_adv, criteria);
                                     }
                                 }
@@ -576,10 +571,10 @@ public class Adapt2bProcedure {
 
                             Item var173 = var203.getItem();
                             if (var173 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var173;
+                                WheelItem armor = (WheelItem) var173;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var203 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var203 = ItemStack.EMPTY;
@@ -590,7 +585,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -598,7 +593,7 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt >= (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).sonicboomadapt >= (double) 120000.0F) {
                         if (world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) == 5) {
                             if (event != null && event.isCancelable()) {
                                 event.setCanceled(true);
@@ -614,27 +609,27 @@ public class Adapt2bProcedure {
                 }
 
                 if (damagesource.is(DamageTypes.STALAGMITE)) {
-                  if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < 1.0F) {
+                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < 1.0F) {
                         double _setval = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.stalagmiteadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
                         if (entity instanceof Player) {
-                            Player _player = (Player)entity;
+                            Player _player = (Player) entity;
                             if (!_player.level().isClientSide()) {
                                 _player.displayClientMessage(Component.literal("Adaptation initiated for stalagmite damage!"), false);
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double)600.0F) {
-                        double _setval = (double)Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double) 600.0F) {
+                        double _setval = (double) Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.stalagmiteadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double)600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double) 600.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 1 gained for stalagmite damage!"), false);
                                 }
@@ -649,10 +644,10 @@ public class Adapt2bProcedure {
 
                             Item var183 = var221.getItem();
                             if (var183 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var183;
+                                WheelItem armor = (WheelItem) var183;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var221 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var221 = ItemStack.EMPTY;
@@ -663,7 +658,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -671,21 +666,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double)3600.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double) 3600.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, 0, false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
+                        double _setval = (double) Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.stalagmiteadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double)3600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double) 3600.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 2 gained for stalagmite damage!"), false);
                                 }
@@ -700,10 +695,10 @@ public class Adapt2bProcedure {
 
                             Item var182 = var219.getItem();
                             if (var182 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var182;
+                                WheelItem armor = (WheelItem) var182;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var219 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var219 = ItemStack.EMPTY;
@@ -714,7 +709,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -722,21 +717,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double)12000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double) 12000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(1, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
+                        double _setval = (double) Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.stalagmiteadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double)12000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double) 12000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 3 gained for stalagmite damage!"), false);
                                 }
@@ -751,10 +746,10 @@ public class Adapt2bProcedure {
 
                             Item var181 = var217.getItem();
                             if (var181 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var181;
+                                WheelItem armor = (WheelItem) var181;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var217 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var217 = ItemStack.EMPTY;
@@ -765,7 +760,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -773,21 +768,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double)48000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double) 48000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(2, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
+                        double _setval = (double) Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.stalagmiteadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double)48000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double) 48000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 4 gained for stalagmite damage!"), false);
                                 }
@@ -802,10 +797,10 @@ public class Adapt2bProcedure {
 
                             Item var180 = var215.getItem();
                             if (var180 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var180;
+                                WheelItem armor = (WheelItem) var180;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var215 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var215 = ItemStack.EMPTY;
@@ -816,7 +811,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -824,32 +819,32 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt < (double) 120000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(3, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
+                        double _setval = (double) Math.round(1.08 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.stalagmiteadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double)120000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt > (double) 120000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Full adaptation gained for stalagmite damage!"), false);
                                 }
                             }
 
                             if (entity instanceof ServerPlayer) {
-                                ServerPlayer _player = (ServerPlayer)entity;
+                                ServerPlayer _player = (ServerPlayer) entity;
                                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:cycle_of_rebirth_and_enlightenment"));
                                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                                 if (!_ap.isDone()) {
-                                    for(String criteria : _ap.getRemainingCriteria()) {
+                                    for (String criteria : _ap.getRemainingCriteria()) {
                                         _player.getAdvancements().award(_adv, criteria);
                                     }
                                 }
@@ -864,10 +859,10 @@ public class Adapt2bProcedure {
 
                             Item var179 = var213.getItem();
                             if (var179 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var179;
+                                WheelItem armor = (WheelItem) var179;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var213 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var213 = ItemStack.EMPTY;
@@ -878,7 +873,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -886,7 +881,7 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt >= (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).stalagmiteadapt >= (double) 120000.0F) {
                         if (world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) == 5) {
                             if (event != null && event.isCancelable()) {
                                 event.setCanceled(true);
@@ -902,27 +897,27 @@ public class Adapt2bProcedure {
                 }
 
                 if (damagesource.is(DamageTypes.STARVE)) {
-                  if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < 1.0F) {
+                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < 1.0F) {
                         double _setval = 1.0F;
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.starveadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
                         if (entity instanceof Player) {
-                            Player _player = (Player)entity;
+                            Player _player = (Player) entity;
                             if (!_player.level().isClientSide()) {
                                 _player.displayClientMessage(Component.literal("Adaptation initiated for starve damage!"), false);
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double)600.0F) {
-                        double _setval = (double)Math.round((double)1.5F * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double) 600.0F) {
+                        double _setval = (double) Math.round((double) 1.5F * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.starveadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double)600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double) 600.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 1 gained for starve damage!"), false);
                                 }
@@ -937,10 +932,10 @@ public class Adapt2bProcedure {
 
                             Item var184 = var223.getItem();
                             if (var184 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var184;
+                                WheelItem armor = (WheelItem) var184;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var223 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var223 = ItemStack.EMPTY;
@@ -951,7 +946,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -959,21 +954,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double)3600.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double) 3600.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, 0, false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
+                        double _setval = (double) Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.starveadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double)3600.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double) 3600.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 2 gained for starve damage!"), false);
                                 }
@@ -988,10 +983,10 @@ public class Adapt2bProcedure {
 
                             Item var185 = var225.getItem();
                             if (var185 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var185;
+                                WheelItem armor = (WheelItem) var185;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var225 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var225 = ItemStack.EMPTY;
@@ -1002,7 +997,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -1010,21 +1005,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double)12000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double) 12000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(1, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
+                        double _setval = (double) Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.starveadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double)12000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double) 12000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 3 gained for starve damage!"), false);
                                 }
@@ -1039,10 +1034,10 @@ public class Adapt2bProcedure {
 
                             Item var186 = var227.getItem();
                             if (var186 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var186;
+                                WheelItem armor = (WheelItem) var186;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var227 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var227 = ItemStack.EMPTY;
@@ -1053,7 +1048,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -1061,21 +1056,21 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double)48000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double) 48000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(2, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
+                        double _setval = (double) Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.starveadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double)48000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double) 48000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Adaptation 4 gained for starve damage!"), false);
                                 }
@@ -1090,10 +1085,10 @@ public class Adapt2bProcedure {
 
                             Item var187 = var229.getItem();
                             if (var187 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var187;
+                                WheelItem armor = (WheelItem) var187;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var229 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var229 = ItemStack.EMPTY;
@@ -1104,7 +1099,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -1112,32 +1107,32 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt < (double) 120000.0F) {
                         if (entity instanceof LivingEntity _entity) {
                             if (!_entity.level().isClientSide()) {
                                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1, Math.min(3, world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) - 1), false, false));
                             }
                         }
 
-                        double _setval = (double)Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
+                        double _setval = (double) Math.round(1.6 * entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt);
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.starveadapt = _setval;
                             capability.syncPlayerVariables(entity);
                         });
-                      if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double)120000.0F) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt > (double) 120000.0F) {
                             if (entity instanceof Player) {
-                                Player _player = (Player)entity;
+                                Player _player = (Player) entity;
                                 if (!_player.level().isClientSide()) {
                                     _player.displayClientMessage(Component.literal("Full adaptation gained for starve damage!"), false);
                                 }
                             }
 
                             if (entity instanceof ServerPlayer) {
-                                ServerPlayer _player = (ServerPlayer)entity;
+                                ServerPlayer _player = (ServerPlayer) entity;
                                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:cycle_of_rebirth_and_enlightenment"));
                                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                                 if (!_ap.isDone()) {
-                                    for(String criteria : _ap.getRemainingCriteria()) {
+                                    for (String criteria : _ap.getRemainingCriteria()) {
                                         _player.getAdvancements().award(_adv, criteria);
                                     }
                                 }
@@ -1152,10 +1147,10 @@ public class Adapt2bProcedure {
 
                             Item var189 = var231.getItem();
                             if (var189 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem)var189;
+                                WheelItem armor = (WheelItem) var189;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
-                                        LivingEntity _entGetArmor = (LivingEntity)entity;
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
                                         var231 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
                                         var231 = ItemStack.EMPTY;
@@ -1166,7 +1161,7 @@ public class Adapt2bProcedure {
                             }
 
                             if (world instanceof Level) {
-                                Level _level = (Level)world;
+                                Level _level = (Level) world;
                                 if (!_level.isClientSide()) {
                                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
@@ -1174,7 +1169,7 @@ public class Adapt2bProcedure {
                                 }
                             }
                         }
-                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt >= (double)120000.0F) {
+                    } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt >= (double) 120000.0F) {
                         if (world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.MAX_ADAPT_LEVEL) == 5) {
                             if (event != null && event.isCancelable()) {
                                 event.setCanceled(true);
@@ -1189,7 +1184,6 @@ public class Adapt2bProcedure {
                     }
                 }
             }
-
         }
     }
 }

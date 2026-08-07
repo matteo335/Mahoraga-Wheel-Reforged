@@ -1,6 +1,6 @@
 package net.matteo.mahoraga_reforged.registries;
 
-import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL_HELMET;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -8,7 +8,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.eventbus.api.IEventBus;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
@@ -22,13 +21,13 @@ public class CreativeTabRegister {
     @SubscribeEvent
     public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
         if (tabData.getTabKey() == CreativeModeTabs.COMBAT) {
-            tabData.accept(ItemRegistry.WHEEL_HELMET.get());
+            tabData.accept(ItemRegistry.WHEEL.get());
         }
     }
 
     @SuppressWarnings("unused") //Don't worry this is very much used.
     public static final RegistryObject<CreativeModeTab> MAHOGARA_WHEEL_TAB = REGISTRY.register("mahogara_wheel", () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
-            .icon(() -> WHEEL_HELMET.get().asItem().getDefaultInstance())
+            .icon(() -> WHEEL.get().asItem().getDefaultInstance())
             .title(Component.literal("Mahoraga Wheel"))
-            .displayItems((ctx, entry) -> entry.accept(WHEEL_HELMET.get())).build());
+            .displayItems((ctx, entry) -> entry.accept(WHEEL.get())).build());
 }

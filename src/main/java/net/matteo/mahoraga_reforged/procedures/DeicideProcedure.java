@@ -2,6 +2,7 @@ package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.item.WheelItem;
 import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
 
-
+@SuppressWarnings("removal")
 @EventBusSubscriber
 public class DeicideProcedure {
 
@@ -41,17 +42,17 @@ public class DeicideProcedure {
         if (entity == null && sourceentity == null) return;
         if (!(sourceentity instanceof LivingEntity livingEntity)) return;
 
-        if (livingEntity.getItemBySlot(EquipmentSlot.HEAD).getItem() == ItemRegistry.WHEEL_HELMET.get() && !(sourceentity instanceof Player) && (new Object() {
-            public boolean checkGamemode(Entity _ent) {
-                if (_ent instanceof ServerPlayer _serverPlayer) {
-                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+        if ((livingEntity.getItemBySlot(EquipmentSlot.HEAD).getItem() == ItemRegistry.WHEEL.get() || CuriosUtils.getStack(livingEntity).getItem() == ItemRegistry.WHEEL.get()) && !(sourceentity instanceof Player) && (new Object() {
+            public boolean checkGamemode() {
+                if (entity instanceof ServerPlayer serverPlayer) {
+                    return serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                } else if (entity.level().isClientSide() && entity instanceof Player player) {
+                    return Minecraft.getInstance().getConnection().getPlayerInfo(player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
                 } else {
                     return false;
                 }
             }
-        }).checkGamemode(entity)) {
+        }).checkGamemode()) {
             Vec3 _center = new Vec3(sourceentity.getX(), sourceentity.getY(), sourceentity.getZ());
 
             for (Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(4.5F), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {

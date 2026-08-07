@@ -2,9 +2,9 @@ package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
 
-import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL_HELMET;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -41,7 +41,7 @@ public class Adapt1cProcedure {
     }
 
     private static void execute(Event event, LevelAccessor world, DamageSource damagesource, LivingEntity entity) {
-        if (entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL_HELMET.get() || CuriosUtils.getStack(entity).getItem() == WHEEL_HELMET.get()) {
+        if (entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(entity).getItem() == WHEEL.get()) {
             if (damagesource.is(DamageTypes.GENERIC)) {
                 if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).genericadapt < 1.0F) {
                     double _setval = 1.0F;

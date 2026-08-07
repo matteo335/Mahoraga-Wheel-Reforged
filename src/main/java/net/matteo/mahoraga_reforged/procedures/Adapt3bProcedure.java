@@ -1,9 +1,10 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 import net.matteo.mahoraga_reforged.item.WheelItem;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import software.bernie.geckolib.animatable.GeoItem;
 
@@ -47,16 +48,9 @@ public class Adapt3bProcedure {
     }
 
     private static void execute(Event event, LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
-        if (damagesource != null && entity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
+        if (entity instanceof LivingEntity living) {
 
-            if (var10000 == var10001.getItem()) {
+            if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
                 if (damagesource.is(DamageTypes.WITHER)) {
                   if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).witheradapt < 1.0F) {
                         double _setval = 1.0F;
@@ -898,7 +892,7 @@ public class Adapt3bProcedure {
                             if (entity instanceof Player) {
                                 Player _player = (Player)entity;
                                 if (!_player.level().isClientSide()) {
-                                    _player.displayClientMessage(Component.literal("Rudimentary analysis complete. Adaptation I acquired for \"" + damagesource + "\" damage..."), false);
+                                    _player.displayClientMessage(Component.literal("Rudimentary analysis complete. Adaptation I acquired for \"" + damagesource.toString() + "\" damage..."), false);
                                 }
                             }
 
