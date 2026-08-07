@@ -1,7 +1,7 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;

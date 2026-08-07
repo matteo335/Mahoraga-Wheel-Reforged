@@ -1,8 +1,9 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 import net.matteo.mahoraga_reforged.item.WheelItem;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import software.bernie.geckolib.animatable.GeoItem;
 
@@ -25,16 +26,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class PotionAdaptingProcedure {
 
     public static void execute(LevelAccessor world, Entity entity) {
-        if (entity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
+        if (entity instanceof LivingEntity living) {
 
-            if (var10000 == var10001.getItem()) {
+            if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
                 if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).starveadapt >= (double) 150000.0F) {
                     int var148;
                     if (entity instanceof Player _plr) {
@@ -332,6 +326,79 @@ public class PotionAdaptingProcedure {
 
                 if (entity instanceof LivingEntity _livEnt70) {
                     if (_livEnt70.hasEffect(MobEffects.CONFUSION)) {
+
+                        double _setval = (double) (Math.abs(_livEnt70.getEffect(MobEffects.CONFUSION).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
+                        entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
+                            capability.potionDEFadapt = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
+                                } else {
+                                    _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+                                }
+                            }
+
+                            if (entity instanceof LivingEntity _entity) {
+                                _entity.removeEffect(MobEffects.CONFUSION);
+                            }
+                        }
+                    }
+                }
+
+                if (entity instanceof LivingEntity _livEnt80) {
+                    if (_livEnt80.hasEffect(MobEffects.POISON)) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
+                                } else {
+                                    _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+                                }
+                            }
+
+                            ItemStack var137;
+                            if (entity instanceof LivingEntity _entGetArmor) {
+                                var137 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                            } else {
+                                var137 = ItemStack.EMPTY;
+                            }
+
+                            Item var109 = var137.getItem();
+                            if (var109 instanceof WheelItem) {
+                                WheelItem armor = (WheelItem) var109;
+                                if (armor instanceof GeoItem) {
+                                    if (entity instanceof LivingEntity) {
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
+                                        var137 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                                    } else {
+                                        var137 = ItemStack.EMPTY;
+                                    }
+
+                                    var137.getOrCreateTag().putString("geckoAnim", "rotate");
+                                }
+                            }
+
+                            if (entity instanceof LivingEntity) {
+                                LivingEntity _entity = (LivingEntity) entity;
+                                _entity.removeEffect(MobEffects.POISON);
+                            }
+                        } else {
+                            double _setval = (double) (Math.abs(_livEnt80.getEffect(MobEffects.POISON).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
+                            entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
+                                capability.potionDEFadapt = _setval;
+                                capability.syncPlayerVariables(entity);
+                            });
+                        }
+                    }
+                }
+
+                if (entity instanceof LivingEntity) {
+                    LivingEntity _livEnt90 = (LivingEntity) entity;
+                    if (_livEnt90.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
                         if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
                             if (world instanceof Level) {
                                 Level _level = (Level) world;
@@ -342,225 +409,128 @@ public class PotionAdaptingProcedure {
                                 }
                             }
 
-                            ItemStack var134;
+                            ItemStack var140;
                             if (entity instanceof LivingEntity _entGetArmor) {
-                                var134 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                                var140 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                             } else {
-                                var134 = ItemStack.EMPTY;
+                                var140 = ItemStack.EMPTY;
                             }
 
-                            Item var108 = var134.getItem();
-                            if (var108 instanceof WheelItem) {
-                                WheelItem armor = (WheelItem) var108;
+                            Item var110 = var140.getItem();
+                            if (var110 instanceof WheelItem) {
+                                WheelItem armor = (WheelItem) var110;
                                 if (armor instanceof GeoItem) {
                                     if (entity instanceof LivingEntity) {
                                         LivingEntity _entGetArmor = (LivingEntity) entity;
-                                        var134 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                                        var140 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                                     } else {
-                                        var134 = ItemStack.EMPTY;
+                                        var140 = ItemStack.EMPTY;
                                     }
 
-                                    var134.getOrCreateTag().putString("geckoAnim", "rotate");
+                                    var140.getOrCreateTag().putString("geckoAnim", "rotate");
                                 }
                             }
 
                             if (entity instanceof LivingEntity) {
                                 LivingEntity _entity = (LivingEntity) entity;
-                                _entity.removeEffect(MobEffects.CONFUSION);
+                                _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                             }
+                        } else {
+                            double _setval = (double) (Math.abs(_livEnt90.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
+                            entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
+                                capability.potionDEFadapt = _setval;
+                                capability.syncPlayerVariables(entity);
+                            });
                         }
-                        double _setval = (double) (Math.abs(_livEnt70.getEffect(MobEffects.CONFUSION).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
-                        entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = _setval;
-                            capability.syncPlayerVariables(entity);
-                        });
                     }
                 }
-            }
 
-            if (entity instanceof LivingEntity) {
-                LivingEntity _livEnt80 = (LivingEntity) entity;
-                if (_livEnt80.hasEffect(MobEffects.POISON)) {
-                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
-                        if (world instanceof Level) {
-                            Level _level = (Level) world;
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
-                            } else {
-                                _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                            }
-                        }
-
-                        ItemStack var137;
-                        if (entity instanceof LivingEntity _entGetArmor) {
-                            var137 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                        } else {
-                            var137 = ItemStack.EMPTY;
-                        }
-
-                        Item var109 = var137.getItem();
-                        if (var109 instanceof WheelItem) {
-                            WheelItem armor = (WheelItem) var109;
-                            if (armor instanceof GeoItem) {
-                                if (entity instanceof LivingEntity) {
-                                    LivingEntity _entGetArmor = (LivingEntity) entity;
-                                    var137 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                if (entity instanceof LivingEntity _livEnt100) {
+                    if (_livEnt100.hasEffect(MobEffects.WEAKNESS)) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
-                                    var137 = ItemStack.EMPTY;
+                                    _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
                                 }
-
-                                var137.getOrCreateTag().putString("geckoAnim", "rotate");
                             }
-                        }
 
-                        if (entity instanceof LivingEntity) {
-                            LivingEntity _entity = (LivingEntity) entity;
-                            _entity.removeEffect(MobEffects.POISON);
+                            ItemStack var143;
+                            if (entity instanceof LivingEntity _entGetArmor) {
+                                var143 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                            } else {
+                                var143 = ItemStack.EMPTY;
+                            }
+
+                            Item var111 = var143.getItem();
+                            if (var111 instanceof WheelItem) {
+                                WheelItem armor = (WheelItem) var111;
+                                if (armor instanceof GeoItem) {
+                                    if (entity instanceof LivingEntity) {
+                                        LivingEntity _entGetArmor = (LivingEntity) entity;
+                                        var143 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                                    } else {
+                                        var143 = ItemStack.EMPTY;
+                                    }
+
+                                    var143.getOrCreateTag().putString("geckoAnim", "rotate");
+                                }
+                            }
+
+                            if (entity instanceof LivingEntity) {
+                                LivingEntity _entity = (LivingEntity) entity;
+                                _entity.removeEffect(MobEffects.WEAKNESS);
+                            }
+                        } else {
+                            double _setval = (Math.abs(_livEnt100.getEffect(MobEffects.WEAKNESS).getAmplifier() + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt);
+                            entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
+                                capability.potionDEFadapt = _setval;
+                                capability.syncPlayerVariables(entity);
+                            });
                         }
-                    } else {
-                        double _setval = (double) (Math.abs(_livEnt80.getEffect(MobEffects.POISON).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
-                        entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = _setval;
-                            capability.syncPlayerVariables(entity);
-                        });
                     }
                 }
-            }
 
-            if (entity instanceof LivingEntity) {
-                LivingEntity _livEnt90 = (LivingEntity) entity;
-                if (_livEnt90.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
-                        if (world instanceof Level) {
-                            Level _level = (Level) world;
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
-                            } else {
-                                _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                            }
-                        }
-
-                        ItemStack var140;
-                        if (entity instanceof LivingEntity _entGetArmor) {
-                            var140 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                        } else {
-                            var140 = ItemStack.EMPTY;
-                        }
-
-                        Item var110 = var140.getItem();
-                        if (var110 instanceof WheelItem) {
-                            WheelItem armor = (WheelItem) var110;
-                            if (armor instanceof GeoItem) {
-                                if (entity instanceof LivingEntity) {
-                                    LivingEntity _entGetArmor = (LivingEntity) entity;
-                                    var140 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                if (entity instanceof LivingEntity _livEnt110) {
+                    if (_livEnt110.hasEffect(MobEffects.WITHER)) {
+                        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 } else {
-                                    var140 = ItemStack.EMPTY;
+                                    _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
                                 }
-
-                                var140.getOrCreateTag().putString("geckoAnim", "rotate");
                             }
-                        }
 
-                        if (entity instanceof LivingEntity) {
-                            LivingEntity _entity = (LivingEntity) entity;
-                            _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-                        }
-                    } else {
-                        double _setval = (double) (Math.abs(_livEnt90.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
-                        entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = _setval;
-                            capability.syncPlayerVariables(entity);
-                        });
-                    }
-                }
-            }
-
-            if (entity instanceof LivingEntity _livEnt100) {
-                if (_livEnt100.hasEffect(MobEffects.WEAKNESS)) {
-                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
-                            } else {
-                                _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                            }
-                        }
-
-                        ItemStack var143;
-                        if (entity instanceof LivingEntity _entGetArmor) {
-                            var143 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                        } else {
-                            var143 = ItemStack.EMPTY;
-                        }
-
-                        Item var111 = var143.getItem();
-                        if (var111 instanceof WheelItem) {
-                            WheelItem armor = (WheelItem) var111;
-                            if (armor instanceof GeoItem) {
-                                if (entity instanceof LivingEntity) {
-                                    LivingEntity _entGetArmor = (LivingEntity) entity;
-                                    var143 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                                } else {
-                                    var143 = ItemStack.EMPTY;
-                                }
-
-                                var143.getOrCreateTag().putString("geckoAnim", "rotate");
-                            }
-                        }
-
-                        if (entity instanceof LivingEntity) {
-                            LivingEntity _entity = (LivingEntity) entity;
-                            _entity.removeEffect(MobEffects.WEAKNESS);
-                        }
-                    } else {
-                        double _setval = (Math.abs(_livEnt100.getEffect(MobEffects.WEAKNESS).getAmplifier() + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt);
-                        entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = _setval;
-                            capability.syncPlayerVariables(entity);
-                        });
-                    }
-                }
-            }
-
-            if (entity instanceof LivingEntity _livEnt110) {
-                if (_livEnt110.hasEffect(MobEffects.WITHER)) {
-                    if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt >= (double) Mth.nextInt(RandomSource.create(), 0, 1200000)) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
-                            } else {
-                                _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                            }
-                        }
-
-                        ItemStack var145;
-                        if (entity instanceof LivingEntity _entGetArmor) {
-                            var145 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                        } else {
-                            var145 = ItemStack.EMPTY;
-                        }
-
-                        Item var112 = var145.getItem();
-                        if (var112 instanceof WheelItem) {
+                            ItemStack var145;
                             if (entity instanceof LivingEntity _entGetArmor) {
                                 var145 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
                             } else {
                                 var145 = ItemStack.EMPTY;
                             }
 
-                            var145.getOrCreateTag().putString("geckoAnim", "rotate");
-                        }
+                            Item var112 = var145.getItem();
+                            if (var112 instanceof WheelItem) {
+                                if (entity instanceof LivingEntity _entGetArmor) {
+                                    var145 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
+                                } else {
+                                    var145 = ItemStack.EMPTY;
+                                }
 
-                        if (entity instanceof LivingEntity _entity) {
-                            _entity.removeEffect(MobEffects.WITHER);
+                                var145.getOrCreateTag().putString("geckoAnim", "rotate");
+                            }
+
+                            if (entity instanceof LivingEntity _entity) {
+                                _entity.removeEffect(MobEffects.WITHER);
+                            }
+                        } else {
+                            double _setval = (double) (Math.abs(_livEnt110.getEffect(MobEffects.WITHER).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
+                            entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
+                                capability.potionDEFadapt = _setval;
+                                capability.syncPlayerVariables(entity);
+                            });
                         }
-                    } else {
-                        double _setval = (double) (Math.abs(_livEnt110.getEffect(MobEffects.WITHER).getAmplifier()) + 1) + entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionDEFadapt;
-                        entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
-                            capability.potionDEFadapt = _setval;
-                            capability.syncPlayerVariables(entity);
-                        });
                     }
                 }
             }

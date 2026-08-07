@@ -1,5 +1,5 @@
 
-package net.matteo.mahoraga_reforged.network;
+package net.matteo.mahoraga_reforged.capabilities;
 
 import java.util.function.Supplier;
 import net.matteo.mahoraga_reforged.MahoragaReforged;
@@ -281,7 +281,6 @@ public class Variables {
     }
 
     @EventBusSubscriber
-    @SuppressWarnings("unused")
     private static class PlayerVariablesProvider implements ICapabilitySerializable<Tag> {
         private final PlayerVariables playerVariables = new PlayerVariables();
         private final LazyOptional<PlayerVariables> instance = LazyOptional.of(() -> this.playerVariables);
@@ -289,6 +288,7 @@ public class Variables {
         @SubscribeEvent
         public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
             if (event.getObject() instanceof Player && !(event.getObject() instanceof FakePlayer)) {
+                //noinspection removal
                 event.addCapability(new ResourceLocation("mahoraga_reforged", "player_variables"), new PlayerVariablesProvider());
             }
         }
@@ -643,5 +643,19 @@ public class Variables {
             });
             context.setPacketHandled(true);
         }
+    }
+
+    public static PlayerVariables getCapability(Player player) {
+        return player.getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables());
+    }
+
+    public static Integer get_adaptation_level(double value) {
+        if (value < 600) return 0;
+        if (value < 3600) return 1;
+        if (value < 12000) return 2;
+        if (value < 48000) return 3;
+        if (value < 120000) return 4;
+
+        return 5;
     }
 }

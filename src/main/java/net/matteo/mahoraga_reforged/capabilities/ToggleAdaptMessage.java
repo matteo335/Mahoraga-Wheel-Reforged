@@ -1,4 +1,4 @@
-package net.matteo.mahoraga_reforged.network;
+package net.matteo.mahoraga_reforged.capabilities;
 
 import net.matteo.mahoraga_reforged.procedures.ToggleAdaptOnKeyReleasedProcedure;
 import net.matteo.mahoraga_reforged.MahoragaReforged;

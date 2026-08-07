@@ -1,8 +1,9 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL_HELMET;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
+
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -22,6 +23,7 @@ import net.minecraft.world.level.LevelAccessor;
 
 @SuppressWarnings("removal")
 public class WheelTick4Procedure {
+
     public static void execute(LevelAccessor world, LivingEntity entity) {
         if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt >= 1.0F && entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt <= (double) (12000 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
             if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt == (double) (6 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
@@ -46,40 +48,30 @@ public class WheelTick4Procedure {
                     }
                 }
 
-                if (world instanceof Level _level) {
-                    if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
+                if (world instanceof Level level) {
+                    if (!level.isClientSide()) {
+                        level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                     } else {
-                        _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+                        level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
                     }
                 }
             } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt == (double) (120 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
-                if (entity instanceof Player _player) {
-                    if (!_player.level().isClientSide()) {
-                        _player.displayClientMessage(Component.literal("Adaptation 3 gained for explosion damage!"), false);
+                if (entity instanceof Player player) {
+                    if (!player.level().isClientSide()) {
+                        player.displayClientMessage(Component.literal("Adaptation 3 gained for explosion damage!"), false);
                     }
                 }
 
-                if (world instanceof Level _level) {
-                    if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
-                    } else {
-                        _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                    }
+                if (world instanceof Level level) {
+                    level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                 }
             } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt == (double) (480 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
-                if (entity instanceof Player _player) {
-                    if (!_player.level().isClientSide()) {
-                        _player.displayClientMessage(Component.literal("Adaptation 4 gained for explosion damage!"), false);
-                    }
+                if (entity instanceof Player player) {
+                    player.displayClientMessage(Component.literal("Adaptation 4 gained for explosion damage!"), false);
                 }
 
-                if (world instanceof Level _level) {
-                    if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
-                    } else {
-                        _level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                    }
+                if (world instanceof Level level) {
+                    level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("mahoraga_reforged:wheelturn")), SoundSource.PLAYERS, 1.0F, 1.0F);
                 }
             } else if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).explosionadapt == (double) (1200 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
                 if (entity instanceof Player _player) {
@@ -204,12 +196,10 @@ public class WheelTick4Procedure {
             });
         }
 
-        if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).drownadapt >= 1.0F && entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).drownadapt <= (double) (12000 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
+            if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).drownadapt >= 1.0F && entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).drownadapt <= (double) (12000 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
             if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).drownadapt == (double) (6 * world.getLevelData().getGameRules().getInt(CustomGameRulesRegister.ADAPTATION_DELAY_FACTOR))) {
-                if (entity instanceof Player _player) {
-                    if (!_player.level().isClientSide()) {
-                        _player.displayClientMessage(Component.literal("Adaptation 1 gained for drowning damage!"), false);
-                    }
+                if (entity instanceof Player player) {
+                    player.displayClientMessage(Component.literal("Adaptation 1 gained for drowning damage!"), false);
                 }
 
                 if (world instanceof Level _level) {
@@ -833,8 +823,8 @@ public class WheelTick4Procedure {
             });
         }
 
-        if (world.getLevelData().getGameRules().getBoolean(CustomGameRulesRegister.KEEP_GOLDEN_WHEEL) && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.VANISHING_CURSE, WHEEL_HELMET.get().getDefaultInstance()) == 0) {
-            WHEEL_HELMET.get().getDefaultInstance().enchant(Enchantments.VANISHING_CURSE, 1);
+        if (world.getLevelData().getGameRules().getBoolean(CustomGameRulesRegister.KEEP_GOLDEN_WHEEL) && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.VANISHING_CURSE, WHEEL.get().getDefaultInstance()) == 0) {
+            WHEEL.get().getDefaultInstance().enchant(Enchantments.VANISHING_CURSE, 1);
         }
     }
 }

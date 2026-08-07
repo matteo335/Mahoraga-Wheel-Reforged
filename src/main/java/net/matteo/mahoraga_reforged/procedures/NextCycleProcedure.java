@@ -1,6 +1,6 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 import net.matteo.mahoraga_reforged.registries.ItemRegistry;
 
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -26,7 +26,7 @@ public class NextCycleProcedure {
     private static void execute(Entity entity) {
         if (entity != null) {
           if (entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).potionOFFENCEadapt == (double)8888.0F && entity instanceof Player _player) {
-                ItemStack _setstack = (new ItemStack(ItemRegistry.WHEEL_HELMET.get())).copy();
+                ItemStack _setstack = (new ItemStack(ItemRegistry.WHEEL.get())).copy();
                 _setstack.setCount(1);
                 ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
             }

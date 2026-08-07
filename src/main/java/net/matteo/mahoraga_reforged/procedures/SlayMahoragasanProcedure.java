@@ -1,7 +1,8 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -32,44 +33,21 @@ public class SlayMahoragasanProcedure {
     }
 
     private static void execute(LevelAccessor world, Entity entity, Entity sourceentity) {
-        if (entity != null && sourceentity != null) {
+        if (entity instanceof LivingEntity living && sourceentity instanceof LivingEntity source) {
             if (world.getLevelData().getGameRules().getBoolean(CustomGameRulesRegister.ALLOW_ENLIGHTMENT)) {
-                Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-                ItemStack var10001;
-                if (sourceentity instanceof LivingEntity) {
-                    LivingEntity _livEnt = (LivingEntity)sourceentity;
-                    var10001 = _livEnt.getMainHandItem();
-                } else {
-                    var10001 = ItemStack.EMPTY;
-                }
 
-                if (var10000 == var10001.getItem()) {
-                    Item var16 = ItemStack.EMPTY.getItem();
-                    if (entity instanceof LivingEntity _entGetArmor) {
-                        var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                    } else {
-                        var10001 = ItemStack.EMPTY;
-                    }
-
-                    if (var16 == var10001.getItem()) {
+                if (WHEEL.get() == source.getMainHandItem().getItem() || WHEEL.get() == CuriosUtils.getStack(source).getItem()) {
+                    if (WHEEL.get() == living.getItemBySlot(EquipmentSlot.HEAD).getItem() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
                         if (entity instanceof Player) {
                             Player _player = (Player)entity;
-                            _player.getInventory().armor.set(3, new ItemStack(ItemRegistry.WHEEL_HELMET.get()));
+                            _player.getInventory().armor.set(3, new ItemStack(WHEEL.get()));
                             _player.getInventory().setChanged();
                         } else if (entity instanceof LivingEntity) {
                             LivingEntity _living = (LivingEntity)entity;
-                            _living.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ItemRegistry.WHEEL_HELMET.get()));
+                            _living.setItemSlot(EquipmentSlot.HEAD, new ItemStack(WHEEL.get()));
                         }
 
-                        Object var17 = ItemRegistry.WHEEL_HELMET.get();
-                        if (entity instanceof LivingEntity) {
-                            LivingEntity _entGetArmor = (LivingEntity)entity;
-                            var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                        } else {
-                            var10001 = ItemStack.EMPTY;
-                        }
-
-                        if (var17 == var10001.getItem()) {
+                        if (WHEEL.get() == living.getItemBySlot(EquipmentSlot.HEAD).getItem() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
                             ItemStack var18;
                             if (sourceentity instanceof LivingEntity) {
                                 LivingEntity _livEnt = (LivingEntity)sourceentity;

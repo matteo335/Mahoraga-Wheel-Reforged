@@ -1,8 +1,9 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 import net.matteo.mahoraga_reforged.item.WheelItem;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import software.bernie.geckolib.animatable.GeoItem;
 
@@ -38,20 +39,12 @@ public class ShieldAdaptProcedure {
         if (event != null && event.getEntity() != null) {
             execute(event, event.getEntity().level(), event.getEntity(), event.getDamageSource().getEntity());
         }
-
     }
 
     private static void execute(Event event, LevelAccessor world, Entity entity, Entity sourceentity) {
-        if (entity != null && sourceentity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (sourceentity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
+        if (entity instanceof LivingEntity living && sourceentity instanceof LivingEntity source) {
 
-            if (var10000 == var10001.getItem()) {
+            if (source.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(source).getItem() == WHEEL.get()) {
                 if (sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables()).shieldadaptSPEC < 1.0F) {
                     double _setval = 1.0F;
                     sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
@@ -124,13 +117,8 @@ public class ShieldAdaptProcedure {
                     if (var52.getItem() instanceof ShieldItem && entity instanceof Player) {
                         Player _player = (Player)entity;
                         ItemCooldowns var53 = _player.getCooldowns();
-                        if (entity instanceof LivingEntity _livEnt) {
-                            var10001 = _livEnt.getMainHandItem();
-                        } else {
-                            var10001 = ItemStack.EMPTY;
-                        }
 
-                        var53.addCooldown(var10001.getItem(), 8);
+                        var53.addCooldown(source.getMainHandItem().getItem(), 8);
                     }
 
                     if (entity instanceof LivingEntity) {
@@ -143,13 +131,8 @@ public class ShieldAdaptProcedure {
                     if (var52.getItem() instanceof ShieldItem && entity instanceof Player) {
                         Player _player = (Player)entity;
                         ItemCooldowns var55 = _player.getCooldowns();
-                        if (entity instanceof LivingEntity _livEnt) {
-                            var10001 = _livEnt.getOffhandItem();
-                        } else {
-                            var10001 = ItemStack.EMPTY;
-                        }
 
-                        var55.addCooldown(var10001.getItem(), 16);
+                        var55.addCooldown(source.getOffhandItem().getItem(), 16);
                     }
 
                     if (((Variables.PlayerVariables)sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables())).shieldadaptSPEC >= (double)70.0F) {
@@ -208,13 +191,8 @@ public class ShieldAdaptProcedure {
                     if (var58.getItem() instanceof ShieldItem && entity instanceof Player) {
                         Player _player = (Player)entity;
                         ItemCooldowns var59 = _player.getCooldowns();
-                        if (entity instanceof LivingEntity _livEnt) {
-                            var10001 = _livEnt.getOffhandItem();
-                        } else {
-                            var10001 = ItemStack.EMPTY;
-                        }
 
-                        var59.addCooldown(var10001.getItem(), 60);
+                        var59.addCooldown(living.getOffhandItem().getItem(), 60);
                     }
 
                     if (entity instanceof LivingEntity) {
@@ -227,13 +205,8 @@ public class ShieldAdaptProcedure {
                     if (var58.getItem() instanceof ShieldItem && entity instanceof Player) {
                         Player _player = (Player)entity;
                         ItemCooldowns var61 = _player.getCooldowns();
-                        if (entity instanceof LivingEntity _livEnt) {
-                            var10001 = _livEnt.getMainHandItem();
-                        } else {
-                            var10001 = ItemStack.EMPTY;
-                        }
 
-                        var61.addCooldown(var10001.getItem(), 30);
+                        var61.addCooldown(source.getMainHandItem().getItem(), 30);
                     }
 
                     if (((Variables.PlayerVariables)sourceentity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new Variables.PlayerVariables())).shieldadaptSPEC >= (double)200.0F) {
@@ -288,14 +261,8 @@ public class ShieldAdaptProcedure {
                         if (entity instanceof Player) {
                             Player _player = (Player)entity;
                             ItemCooldowns var65 = _player.getCooldowns();
-                            if (entity instanceof LivingEntity) {
-                                LivingEntity _livEnt = (LivingEntity)entity;
-                                var10001 = _livEnt.getOffhandItem();
-                            } else {
-                                var10001 = ItemStack.EMPTY;
-                            }
 
-                            var65.addCooldown(var10001.getItem(), 1200);
+                            _player.getCooldowns().addCooldown(_player.getMainHandItem().getItem(), 1200);
                         }
 
                         if (entity instanceof LivingEntity _livEnt) {
@@ -322,14 +289,8 @@ public class ShieldAdaptProcedure {
                         if (entity instanceof Player) {
                             Player _player = (Player)entity;
                             ItemCooldowns var68 = _player.getCooldowns();
-                            if (entity instanceof LivingEntity) {
-                                LivingEntity _livEnt = (LivingEntity)entity;
-                                var10001 = _livEnt.getMainHandItem();
-                            } else {
-                                var10001 = ItemStack.EMPTY;
-                            }
 
-                            var68.addCooldown(var10001.getItem(), 600);
+                            var68.addCooldown(living.getMainHandItem().getItem(), 600);
                         }
 
                         if (entity instanceof LivingEntity _livEnt) {
