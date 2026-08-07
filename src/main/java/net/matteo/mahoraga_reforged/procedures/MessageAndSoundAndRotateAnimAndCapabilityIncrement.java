@@ -2,7 +2,7 @@ package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
 import net.matteo.mahoraga_reforged.registries.ItemRegistry;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
@@ -29,7 +29,7 @@ public class MessageAndSoundAndRotateAnimAndCapabilityIncrement {
                     }
                 }
 
-                ItemRegistry.WHEEL_HELMET.get().getDefaultInstance().getOrCreateTag().putString("geckoAnim", "rotate");
+                ItemRegistry.WHEEL.get().getDefaultInstance().getOrCreateTag().putString("geckoAnim", "rotate");
 
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {

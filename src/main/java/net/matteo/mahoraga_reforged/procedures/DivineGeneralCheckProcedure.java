@@ -1,6 +1,6 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;

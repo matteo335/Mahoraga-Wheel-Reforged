@@ -1,8 +1,9 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.CustomGameRulesRegister;
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
-import net.matteo.mahoraga_reforged.network.Variables;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -39,17 +40,11 @@ public class FadedEffortProcedure {
     }
 
     private static void execute(LevelAccessor world, Entity entity) {
-        if (entity != null) {
+        if (entity instanceof LivingEntity living) {
             label717: {
                 if (world.getLevelData().getGameRules().getBoolean(CustomGameRulesRegister.KEEP_GOLDEN_WHEEL)) {
-                    ItemStack var10000;
-                    if (entity instanceof LivingEntity _entGetArmor) {
-                        var10000 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-                    } else {
-                        var10000 = ItemStack.EMPTY;
-                    }
 
-                    if (var10000.getItem() == ItemRegistry.WHEEL_HELMET.get()) {
+                    if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(living).getItem() == WHEEL.get()) {
                         entity.getCapability(Variables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent((capability) -> {
                             capability.potionOFFENCEadapt = 8888.0F;
                             capability.syncPlayerVariables(entity);
@@ -75,7 +70,7 @@ public class FadedEffortProcedure {
                 if (_iitemhandlerref.get() != null) {
                     for(int _idx = 0; _idx < (_iitemhandlerref.get()).getSlots(); ++_idx) {
                         ItemStack itemstackiterator = (_iitemhandlerref.get()).getStackInSlot(_idx).copy();
-                        if (itemstackiterator.getItem() == ItemRegistry.WHEEL_HELMET.get() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.VANISHING_CURSE, itemstackiterator) != 0) {
+                        if (itemstackiterator.getItem() == WHEEL.get() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.VANISHING_CURSE, itemstackiterator) != 0) {
                             Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments(itemstackiterator);
                             if (_enchantments.containsKey(Enchantments.VANISHING_CURSE)) {
                                 _enchantments.remove(Enchantments.VANISHING_CURSE);

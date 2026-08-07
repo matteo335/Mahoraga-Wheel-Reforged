@@ -1,6 +1,8 @@
 package net.matteo.mahoraga_reforged.procedures;
 
-import net.matteo.mahoraga_reforged.registries.ItemRegistry;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
+
+import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -30,51 +32,14 @@ public class EntityH2HProcedure {
         }
     }
 
-    private static void execute(Entity entity, Entity sourceentity) {
-        if (entity != null && sourceentity != null) {
-            Object var10000 = ItemRegistry.WHEEL_HELMET.get();
-            ItemStack var10001;
-            if (entity instanceof LivingEntity _entGetArmor) {
-                var10001 = _entGetArmor.getItemBySlot(EquipmentSlot.HEAD);
-            } else {
-                var10001 = ItemStack.EMPTY;
-            }
-
-            if (var10000 == var10001.getItem()) {
-                if (entity instanceof Monster) {
-                    label76: {
-                        if (sourceentity instanceof ServerPlayer _plr3) {
-                            if (_plr3.level() instanceof ServerLevel && _plr3.getAdvancements().getOrStartProgress(_plr3.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:save_me_mahoraga"))).isDone()) {
-                                break label76;
-                            }
-                        }
-
-                        if (new Object() {
-                            public boolean checkGamemode(Entity _ent) {
-                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SURVIVAL;
-                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SURVIVAL;
-                                } else {
-                                    return false;
-                                }
-                            }
-                        }.checkGamemode(sourceentity) && !(entity instanceof Warden) && sourceentity instanceof ServerPlayer _player) {
-                            Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:no_longer_potential_man"));
-                            AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
-                            if (!_ap.isDone()) {
-                                for(String criteria : _ap.getRemainingCriteria()) {
-                                    _player.getAdvancements().award(_adv, criteria);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (entity instanceof Warden) {
-                    if (sourceentity instanceof ServerPlayer _plr8) {
-                        if (_plr8.level() instanceof ServerLevel && _plr8.getAdvancements().getOrStartProgress(_plr8.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:save_me_mahoraga"))).isDone()) {
-                            return;
+    private static void execute(LivingEntity entity, Entity source) {
+        if (entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(entity).getItem() == WHEEL.get()) {
+            if (entity instanceof Monster) {
+                label76:
+                {
+                    if (source instanceof ServerPlayer _plr3) {
+                        if (_plr3.level() instanceof ServerLevel && _plr3.getAdvancements().getOrStartProgress(_plr3.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:save_me_mahoraga"))).isDone()) {
+                            break label76;
                         }
                     }
 
@@ -88,11 +53,11 @@ public class EntityH2HProcedure {
                                 return false;
                             }
                         }
-                    }.checkGamemode(sourceentity) && sourceentity instanceof ServerPlayer _player) {
-                        Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:surpassing_gojo"));
+                    }.checkGamemode(source) && !(entity instanceof Warden) && source instanceof ServerPlayer _player) {
+                        Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:no_longer_potential_man"));
                         AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                         if (!_ap.isDone()) {
-                            for(String criteria : _ap.getRemainingCriteria()) {
+                            for (String criteria : _ap.getRemainingCriteria()) {
                                 _player.getAdvancements().award(_adv, criteria);
                             }
                         }
@@ -100,6 +65,34 @@ public class EntityH2HProcedure {
                 }
             }
 
+            if (entity instanceof Warden) {
+                if (source instanceof ServerPlayer _plr8) {
+                    if (_plr8.level() instanceof ServerLevel && _plr8.getAdvancements().getOrStartProgress(_plr8.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:save_me_mahoraga"))).isDone()) {
+                        return;
+                    }
+                }
+
+                if (new Object() {
+                    public boolean checkGamemode(Entity _ent) {
+                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SURVIVAL;
+                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SURVIVAL;
+                        } else {
+                            return false;
+                        }
+                    }
+                }.checkGamemode(source) && source instanceof ServerPlayer _player) {
+                    Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("mahoraga_reforged:surpassing_gojo"));
+                    AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
+                    if (!_ap.isDone()) {
+                        for (String criteria : _ap.getRemainingCriteria()) {
+                            _player.getAdvancements().award(_adv, criteria);
+                        }
+                    }
+                }
+            }
         }
+
     }
 }

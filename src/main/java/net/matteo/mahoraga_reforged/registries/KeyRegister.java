@@ -1,7 +1,7 @@
 package net.matteo.mahoraga_reforged.registries;
 
 import net.matteo.mahoraga_reforged.MahoragaReforged;
-import net.matteo.mahoraga_reforged.network.ToggleAdaptMessage;
+import net.matteo.mahoraga_reforged.capabilities.ToggleAdaptMessage;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;

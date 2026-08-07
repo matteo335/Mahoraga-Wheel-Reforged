@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="mahoraga_reforged"
-version="0.0"
+version="${mod_version}"
 displayName="Mahoraga Reforged"
 displayURL=""
 logoFile="logo.png"

@@ -62,7 +62,7 @@ public class MahoragaReforged {
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            CuriosRendererRegistry.register(ItemRegistry.WHEEL_HELMET.get(), () -> new GeoCurioArmorRenderer<>("geo/wheel.geo.json", "textures/item/mwheel.png", "animations/wheel.animation.json"));
+            CuriosRendererRegistry.register(ItemRegistry.WHEEL.get(), () -> new GeoCurioArmorRenderer<>("geo/wheel.geo.json", "textures/item/mwheel.png", "animations/wheel.animation.json"));
         }
     }
 

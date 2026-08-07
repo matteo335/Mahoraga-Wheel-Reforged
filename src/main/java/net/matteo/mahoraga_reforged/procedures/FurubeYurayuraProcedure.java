@@ -1,7 +1,7 @@
 package net.matteo.mahoraga_reforged.procedures;
 
 import net.matteo.mahoraga_reforged.registries.ItemRegistry;
-import net.matteo.mahoraga_reforged.network.Variables;
+import net.matteo.mahoraga_reforged.capabilities.Variables;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
@@ -10,12 +10,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 
 public class FurubeYurayuraProcedure {
 
     public static void execute(Entity entity) {
-            Object wheel = ItemRegistry.WHEEL_HELMET.get();
+            Object wheel = ItemRegistry.WHEEL.get();
             if (entity instanceof LivingEntity livingEntity) {
             if (wheel == livingEntity.getItemBySlot(EquipmentSlot.HEAD).getItem()) {
                 if (entity instanceof ServerPlayer player) {

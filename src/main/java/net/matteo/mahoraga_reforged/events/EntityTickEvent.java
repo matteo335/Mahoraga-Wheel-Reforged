@@ -1,7 +1,7 @@
 package net.matteo.mahoraga_reforged.events;
 
 import net.matteo.mahoraga_reforged.procedures.WheelHelmetTickEventProcedure;
-import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL_HELMET;
+import static net.matteo.mahoraga_reforged.registries.ItemRegistry.WHEEL;
 import net.matteo.mahoraga_reforged.utils.CuriosUtils;
 
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -18,7 +18,7 @@ public class EntityTickEvent {
     public static void onEntityTick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
 
-        if (entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL_HELMET.get() || CuriosUtils.getStack(entity).getItem() == WHEEL_HELMET.get())
+        if (entity.getItemBySlot(EquipmentSlot.HEAD).getItem() == WHEEL.get() || CuriosUtils.getStack(entity).getItem() == WHEEL.get())
             WheelHelmetTickEventProcedure.execute(entity.level(), entity);
     }
 }

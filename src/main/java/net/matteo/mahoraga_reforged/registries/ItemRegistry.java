@@ -12,5 +12,5 @@ import net.minecraft.world.item.Item;
 public class ItemRegistry {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "mahoraga_reforged");
 
-    public static final RegistryObject<Item> WHEEL_HELMET = ITEMS.register("wheel_helmet", () -> new WheelItem(ArmorItem.Type.HELMET, (new Item.Properties()).fireResistant()));
+    public static final RegistryObject<Item> WHEEL = ITEMS.register("wheel_helmet", () -> new WheelItem(ArmorItem.Type.HELMET, (new Item.Properties()).fireResistant()));
 }
